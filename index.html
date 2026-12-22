@@ -385,6 +385,7 @@ select:focus-visible{outline:2px solid var(--aksen);outline-offset:3px}
 .suku:hover,.suku.aktif{background:var(--hover);color:var(--aksen)}
 .urai{margin:10px 0 0;min-height:1.6em;font-size:15px;color:var(--soft)}
 .urai b{font:italic 500 20px var(--serif);color:var(--aksen)}
+.e-cepat{display:none}
 /* Layar kecil: hero diringkas, dan hasil aksara langsung di bawah kotak ketik tanpa perlu menggulir */
 @media (max-width:640px){
   header{padding:18px 0 78px}
@@ -396,7 +397,10 @@ select:focus-visible{outline:2px solid var(--aksen);outline-offset:3px}
   .kartu>.kolom{display:contents}
   .arah-bar{order:0;padding:12px 0 0}
   .arah-bar .seg button{padding:0 12px}
-  .kartu>.kolom:nth-child(2)>.lbl{order:1;margin:16px 0 8px}
+  .lbl-baris{order:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 6px}
+  .lbl-baris .lbl{margin:0}
+  .e-cepat{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:48px;padding:0 14px;font:400 22px/1 var(--serif);color:var(--aksen);background:var(--hover);border-color:var(--line)}
+  #tik-e{display:none}
   #latin{order:2;font-size:22px;height:auto;min-height:calc(3 * 1.45em);max-height:45vh;field-sizing:content}
   .kartu>.kolom:nth-child(3)>.lbl{order:3;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
   #hasil{order:4;min-height:calc(2 * 1.9em)}
@@ -639,7 +643,7 @@ section.tanya{padding:clamp(48px,7vw,96px) 0 clamp(24px,4vw,48px)}
       </div>
     </div>
     <div class="kolom">
-      <label class="lbl" for="latin" id="lbl-kiri">Tulisan Latin</label>
+      <div class="lbl-baris"><label class="lbl" for="latin" id="lbl-kiri">Tulisan Latin</label><button type="button" id="tik-e-hp" class="e-cepat hanya-maju" aria-label="Sisipkan é">é</button></div>
       <textarea id="latin" spellcheck="false" autocomplete="off">Wilujeng sumping di Tatar Sunda.
 Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
       <div class="row">
@@ -1131,6 +1135,9 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
     setTimeout(() => { $('status').textContent = ''; }, 4000);
   });
   $('tik-e').addEventListener('click', () => sisip('é'));
+  // Tombol é di atas kotak (layar kecil): tidak mengambil fokus agar keyboard HP tetap terbuka
+  $('tik-e-hp').addEventListener('pointerdown', e => e.preventDefault());
+  $('tik-e-hp').addEventListener('click', () => sisip('é'));
   $('hapus').addEventListener('click', () => { latin.value = ''; tulis(); latin.focus(); });
   $('m-pas').addEventListener('click', () => setMode(true));
   $('m-mati').addEventListener('click', () => setMode(false));
