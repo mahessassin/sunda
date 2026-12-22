@@ -1039,7 +1039,7 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
       <summary><h3>Siapa yang membuat alih aksara Sunda ini?</h3></summary>
       <div class="pembuat">
         <img src="ikon/mahesa.jpg" width="72" height="72" alt="Foto Mahesa Muhammad Elba" loading="lazy" decoding="async">
-        <p>Situs ini dibuat oleh <b>Mahesa Muhammad Elba</b>, yang juga merancang font <a href="https://github.com/mahessassin/sunda-pasangan">Sunda Pasangan</a> dan keyboard Keyman <a href="https://keyman.com/keyboards/sundanese_complete">Complete Standard Sundanese</a>. Aturan penulisannya mengikuti <i>Panduan Baca Tulis Aksara Sunda</i>. Masukan atau laporan kesalahan bisa dikirim ke <a class="surel" data-n="araska" data-d="ni.suret">email pembuat</a><noscript> (aksara [at] terus [titik] in)</noscript>.</p>
+        <p>Situs ini dibuat oleh <b>Mahesa Muhammad Elba</b>, yang juga merancang font <a href="https://github.com/mahessassin/sunda-pasangan">Sunda Pasangan</a> dan keyboard Keyman <a href="https://keyman.com/keyboards/sundanese_complete">Complete Standard Sundanese</a>. Aturan penulisannya mengikuti <i>Panduan Baca Tulis Aksara Sunda</i>. Masukan atau laporan kesalahan bisa dikirim ke <a class="surel" data-n="araska" data-d="ni.suret">email ini</a><noscript> (aksara [at] terus [titik] in)</noscript>.</p>
       </div>
     </details>
   </div>
@@ -1092,7 +1092,7 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
   // Alamat email dirakit di peramban (disimpan terbalik) agar tidak terbaca robot pengumpul alamat
   document.querySelectorAll('a.surel').forEach(a => {
     const balik = t => [...t].reverse().join(''), alamat = balik(a.dataset.n) + String.fromCharCode(64) + balik(a.dataset.d);
-    a.href = 'mailto:' + alamat + '?subject=' + encodeURIComponent('Alih aksara Sunda'); a.textContent = alamat;
+    a.href = 'mailto:' + alamat + '?subject=' + encodeURIComponent('Alih aksara Sunda');
   });
   const URAI_AWAL = matchMedia('(pointer: coarse)').matches ? 'Sentuh aksara untuk melihat bacaannya.' : 'Sorot atau sentuh suku kata untuk melihat cara membacanya.';
   $('urai').textContent = URAI_AWAL;
