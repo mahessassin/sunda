@@ -385,6 +385,29 @@ select:focus-visible{outline:2px solid var(--aksen);outline-offset:3px}
 .suku:hover,.suku.aktif{background:var(--hover);color:var(--aksen)}
 .urai{margin:10px 0 0;min-height:1.6em;font-size:15px;color:var(--soft)}
 .urai b{font:italic 500 20px var(--serif);color:var(--aksen)}
+/* Layar kecil: hero diringkas, dan hasil aksara langsung di bawah kotak ketik tanpa perlu menggulir */
+@media (max-width:640px){
+  header{padding:18px 0 78px}
+  .lead,.cta,.cta-ket,.hero-aks,.kujang-svg{display:none}
+  .salam{margin-top:14px}.salam .aks{font-size:18px}
+  h1{font-size:38px;margin-top:6px}
+  main{margin-top:-58px}
+  .kartu{display:flex;flex-direction:column;padding:0 18px 20px}
+  .kartu>.kolom{display:contents}
+  .arah-bar{order:0;padding:12px 0 0}
+  .arah-bar .seg button{padding:0 12px}
+  .kartu>.kolom:nth-child(2)>.lbl{order:1;margin:16px 0 8px}
+  #latin{order:2;font-size:22px;height:auto;min-height:calc(3 * 1.45em);max-height:45vh;field-sizing:content}
+  .kartu>.kolom:nth-child(3)>.lbl{order:3;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+  #hasil{order:4;min-height:calc(2 * 1.9em)}
+  .urai{order:5;font-size:14px}
+  .kartu>.kolom:nth-child(3)>.row{order:6;margin-top:12px}
+  .kartu>.kolom:nth-child(2)>.row:not(.contoh){order:7;padding-top:16px;border-top:1px solid var(--line)}
+  .contoh{order:8}.contoh button{font-size:17px;min-height:38px;padding:0 13px}
+  .cat{order:9}
+  .atur{order:10;margin-top:14px}
+  .saran{order:11}
+}
 
 /* Editor gambar */
 section.gb{padding:clamp(48px,7vw,96px) 0 0}
