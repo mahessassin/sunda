@@ -400,7 +400,9 @@ select:focus-visible{outline:2px solid var(--aksen);outline-offset:3px}
   .lbl-baris{order:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 6px}
   .lbl-baris .lbl{margin:0}
   .e-cepat{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:48px;padding:0 14px;font:400 22px/1 var(--serif);color:var(--aksen);background:var(--hover);border-color:var(--line)}
-  #tik-e{display:none}
+  .lbl-alat{display:flex;gap:8px}
+  .kosong-cepat{font:500 13px var(--sans);color:var(--ink);background:transparent}
+  #tik-e,#hapus{display:none}
   #latin{order:2;font-size:22px;height:auto;min-height:calc(3 * 1.45em);max-height:45vh;field-sizing:content}
   .kartu>.kolom:nth-child(3)>.lbl{order:3;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
   #hasil{order:4;min-height:calc(2 * 1.9em)}
@@ -643,7 +645,7 @@ section.tanya{padding:clamp(48px,7vw,96px) 0 clamp(24px,4vw,48px)}
       </div>
     </div>
     <div class="kolom">
-      <div class="lbl-baris"><label class="lbl" for="latin" id="lbl-kiri">Tulisan Latin</label><button type="button" id="tik-e-hp" class="e-cepat hanya-maju" aria-label="Sisipkan é">é</button></div>
+      <div class="lbl-baris"><label class="lbl" for="latin" id="lbl-kiri">Tulisan Latin</label><span class="lbl-alat"><button type="button" id="tik-e-hp" class="e-cepat hanya-maju" aria-label="Sisipkan é">é</button><button type="button" id="hapus-hp" class="e-cepat kosong-cepat">Kosongkan</button></span></div>
       <textarea id="latin" spellcheck="false" autocomplete="off">Wilujeng sumping di Tatar Sunda.
 Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
       <div class="row">
@@ -1138,6 +1140,7 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
   // Tombol é di atas kotak (layar kecil): tidak mengambil fokus agar keyboard HP tetap terbuka
   $('tik-e-hp').addEventListener('pointerdown', e => e.preventDefault());
   $('tik-e-hp').addEventListener('click', () => sisip('é'));
+  $('hapus-hp').addEventListener('click', () => $('hapus').click());
   $('hapus').addEventListener('click', () => { latin.value = ''; tulis(); latin.focus(); });
   $('m-pas').addEventListener('click', () => setMode(true));
   $('m-mati').addEventListener('click', () => setMode(false));
