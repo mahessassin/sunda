@@ -11,6 +11,9 @@
 <title>Alih Aksara Sunda Online: Latin ke Aksara Sunda dan Sebaliknya</title>
 <meta name="description" content="Ubah tulisan Latin ke aksara Sunda secara langsung, lengkap dengan pasangan dan uraian tiap suku kata. Bisa sebaliknya, dan bisa dijadikan gambar. Gratis.">
 <link rel="canonical" href="https://aksara.terus.in/sunda/">
+<link rel="alternate" hreflang="id" href="https://aksara.terus.in/sunda/">
+<link rel="alternate" hreflang="su" href="https://aksara.terus.in/sunda/su/">
+<link rel="alternate" hreflang="x-default" href="https://aksara.terus.in/sunda/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#e3eade" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141e18" media="(prefers-color-scheme: dark)">
@@ -275,6 +278,8 @@ nav.atas ul{display:flex;align-items:center;gap:4px 18px;list-style:none;margin:
 nav.atas ul a:not(.unduh){color:var(--soft);text-decoration:none;font-size:14px;padding:10px 0}
 nav.atas ul a:not(.unduh):hover{color:var(--ink)}
 @media (max-width:640px){nav.atas li.teks{display:none}}
+nav.atas li.basa a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px!important;line-height:1.3;color:var(--ink)!important}
+nav.atas li.basa a:hover{background:var(--hover)}
 a.unduh{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--aksen);color:var(--aksen-ink);font:600 15px var(--sans);text-decoration:none;box-shadow:0 6px 16px -8px #24372d66;transition:filter .2s,transform .2s}
 a.unduh:hover{filter:brightness(1.08);transform:translateY(-1px)}
 a.unduh:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -405,6 +410,8 @@ select:focus-visible{outline:2px solid var(--aksen);outline-offset:3px}
   .salam,h1{position:relative}
   .bagian{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;width:auto!important;max-width:none;margin:22px calc(-1 * max(5vw,16px)) 0;padding:0 max(5vw,16px) 4px;scroll-padding-inline:max(5vw,16px)}
   .bagian::-webkit-scrollbar{display:none}
+  nav.atas li.basa{display:none}
+  .bagian a.ganti-basa{border-color:var(--aksen);color:var(--aksen)}
   .bagian a{flex:none;font:500 13px var(--sans);color:var(--ink);text-decoration:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(4px)}
   .kartu>.kolom:nth-child(3)>.lbl{align-items:center}
   .kartu>.kolom:nth-child(3)>.lbl>.aks{display:none}
@@ -664,12 +671,13 @@ section.tanya{padding:clamp(48px,7vw,96px) 0 clamp(24px,4vw,48px)}
         <li class="teks"><a href="#keyboard">Keyboard</a></li>
         <li class="teks"><a href="#paribasa">Paribasa</a></li>
         <li class="teks"><a href="#huruf">Huruf</a></li>
+        <li class="basa"><a href="su/" hreflang="su" lang="su">Basa Sunda</a></li>
         <li><a class="unduh kecil" href="https://github.com/mahessassin/sunda-pasangan/releases/download/v1.102/SundaPasangan-1.102.zip"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Unduh font</a></li>
       </ul>
     </nav>
     <p class="salam"><span class="aks" lang="su-Sund">ᮞᮙ᮫ᮕᮥᮛᮞᮥᮔ᮪</span> Sampurasun</p>
     <h1>Alih aksara <i>Sunda</i></h1>
-    <nav class="bagian" aria-label="Bagian halaman"><a href="#alat">Alih aksara</a><a href="#gambar">Gambar</a><a href="#font">Font</a><a href="#keyboard">Keyboard</a><a href="#paribasa">Paribasa</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a></nav>
+    <nav class="bagian" aria-label="Bagian halaman"><a class="ganti-basa" href="su/" hreflang="su" lang="su">Basa Sunda</a><a href="#alat">Alih aksara</a><a href="#gambar">Gambar</a><a href="#font">Font</a><a href="#keyboard">Keyboard</a><a href="#paribasa">Paribasa</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a></nav>
     <p class="lead">Ketik dalam huruf Latin, aksaranya langsung muncul. Gugus konsonan di tengah kata ditulis dengan pasangan, memakai font Sunda Pasangan.</p>
     <div class="cta">
       <a class="unduh besar" href="https://github.com/mahessassin/sunda-pasangan/releases/download/v1.102/SundaPasangan-1.102.zip"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Unduh font Sunda Pasangan <span class="meta">· 291 KB</span></a>
