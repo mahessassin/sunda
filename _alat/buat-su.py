@@ -314,11 +314,27 @@ T = [
     ('id="izin-tidak">Tidak<', 'id="izin-tidak">Henteu<'),
 ]
 
+# Tautan ganti bahasa sedang disembunyikan di index.html (versi Sunda belum diumumkan).
+# Untuk mengaktifkannya lagi, tambahkan kembali ke index.html:
+#   <head>: <link rel="alternate" hreflang="id|su|x-default" ...> (id dan x-default ke /sunda/, su ke /sunda/su/)
+#   nav.atas, sebelum tombol Unduh font: <li class="basa"><a href="su/" hreflang="su" lang="su">Basa Sunda</a></li>
+#   awal nav.bagian: <a class="ganti-basa" href="su/" hreflang="su" lang="su">Basa Sunda</a>
+# lalu hapus baris noindex di bawah, dan tambahkan /sunda/su/ ke sitemap.
+SEMBUNYI = True
+OPSIONAL = {
+    '<li class="basa"><a href="su/" hreflang="su" lang="su">Basa Sunda</a></li>',
+    '<a class="ganti-basa" href="su/" hreflang="su" lang="su">Basa Sunda</a>',
+}
+if SEMBUNYI:
+    T.insert(0, ('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, nofollow">'))
+
 def main():
     t = open(os.path.join(AKAR, 'index.html'), encoding='utf-8').read()
     hilang = []
     for asal, ganti in T:
         if asal not in t:
+            if asal in OPSIONAL:
+                continue
             hilang.append(asal)
             continue
         t = t.replace(asal, ganti)
