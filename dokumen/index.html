@@ -135,6 +135,25 @@ main.ruang{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);
 .gbr-isi img{width:92px;height:92px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 .gbr-atur{display:grid;gap:6px;justify-items:start}
 .gbr-atur .seg button{min-height:28px;padding:0 8px;font-size:12px}
+.tabel-sunting{overflow-x:auto;margin-bottom:8px;padding-bottom:2px}
+.tabel-sunting .kisi{display:grid;grid-template-columns:repeat(var(--kolom),minmax(68px,1fr));gap:4px;min-width:min-content}
+.blok .tabel-sunting input[type=text]{padding:7px 9px;font-size:14.5px;border-radius:8px}
+.blok .tabel-sunting .kepala-sel input[type=text]{font-weight:700;background:var(--hover)}
+.pas-kolom{font:500 11px var(--sans);min-height:24px;padding:0 6px;border:1px dashed var(--line);border-radius:7px;background:none;color:var(--soft);cursor:pointer;white-space:nowrap}
+.pas-kolom:hover{border-color:var(--aksen);color:var(--aksen)}
+.pas-kolom[aria-pressed=true]{border-style:solid;border-color:var(--aksen);background:var(--hover);color:var(--aksen);font-weight:600}
+.blok .tabel-sunting .e-dalam{display:none;top:50%;right:3px;width:26px;height:26px;margin-top:-13px;font-size:13px;border-radius:7px}
+.blok.fokus .tabel-sunting .kotak input[type=text]{padding-right:9px}
+.blok .tabel-sunting .kotak:focus-within .e-dalam{display:inline-flex}
+.blok .tabel-sunting .kotak:focus-within input[type=text]{padding-right:32px}
+.tabel-atur{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tabel-atur button{font:500 12.5px var(--sans);min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.tabel-atur button:hover:not(:disabled){border-color:var(--aksen);color:var(--aksen)}
+.tabel-atur button:disabled{opacity:.4;cursor:default}
+.tabel-atur label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);margin-left:4px}
+.tabel-atur input{accent-color:var(--aksen)}
+.tabel-atur .lebar-baris{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--soft);margin-top:2px}
+.tabel-atur .seg button{min-height:26px;padding:0 10px;font-size:12px;border:0;border-radius:999px}
 .tautan{font:500 13px var(--sans);color:var(--aksen);background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 label.kecil{display:block;font-size:12px;font-weight:600;color:var(--soft);margin:2px 0 4px}
 .tambah{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}
@@ -161,6 +180,14 @@ label.kecil{display:block;font-size:12px;font-weight:600;color:var(--soft);margi
 .kertas .lat{font:400 10pt/1.5 'Plus Jakarta Sans',sans-serif;color:#66716a;margin:-.2em 0 1em;white-space:pre-wrap}
 .kertas .b-judul .lat{text-align:center}
 .kertas figure{margin:.3em 0 1em;break-inside:avoid}
+.kertas .aks-tabel{width:100%;border-collapse:collapse;font-size:var(--ukuran);line-height:1.75;margin:.3em 0 1em}
+.kertas .aks-tabel.isi{width:auto}
+.kertas .aks-tabel .pas{width:1%;white-space:nowrap}
+.kertas .aks-tabel th,.kertas .aks-tabel td{border:1px solid #9aa79e;padding:.2em .5em;vertical-align:top;text-align:left;word-break:break-word}
+.kertas .aks-tabel th{background:#eef2ec;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.kertas .aks-tabel th .aks-teks{font-weight:600}
+.kertas .aks-tabel .lat{display:block;margin:0 0 .2em;font-size:9pt}
+.kertas .aks-tabel tr{break-inside:avoid}
 .kertas figure.kiri{margin-right:auto}
 .kertas figure.tengah{margin-inline:auto}
 .kertas figure.kanan{margin-left:auto}
@@ -308,6 +335,7 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
       <button type="button" data-tambah="judul"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Judul</button>
       <button type="button" data-tambah="subjudul"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Subjudul</button>
       <button type="button" data-tambah="daftar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".6" fill="currentColor"/><circle cx="4.5" cy="12" r=".6" fill="currentColor"/><circle cx="4.5" cy="18" r=".6" fill="currentColor"/></svg>Daftar butir</button>
+      <button type="button" data-tambah="tabel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>Tabel</button>
       <button type="button" data-tambah="nomor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 4.5 5.5 4v5M4 9h3M4 14.5c.4-.6 1-.9 1.6-.8.8.1 1.2.8.9 1.5L4 18h3"/></svg>Daftar nomor</button>
     </div>
   </div>
@@ -352,6 +380,8 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
     <p>Ukuran tiap blok diatur dengan pilihan <b>Kecil, Normal, Besar, Sangat besar</b> di kepala blok. Ukuran dasar seluruh dokumen ada di menu <b>Tampilan</b>.</p>
     <h3>Daftar butir dan daftar bernomor</h3>
     <p>Pilih <b>Tambah → Daftar butir</b> atau <b>Daftar nomor</b>. Satu baris menjadi satu butir. Nomornya otomatis ditulis dengan angka Sunda yang diapit garis, misalnya <span class="aks" data-aks="1"></span>, <span class="aks" data-aks="2"></span>. Pintasan: ketik <b>- </b> atau <b>1. </b> di awal paragraf. Tekan Enter di baris kosong terakhir untuk keluar dari daftar.</p>
+    <h3>Tabel</h3>
+    <p>Klik <b>Tambah → Tabel</b>. Isi tiap sel dalam huruf Latin. Tekan Enter untuk turun ke baris berikutnya; di baris terakhir, Enter menambah baris baru. Tombol <b>+ Baris</b>, <b>+ Kolom</b>, <b>− Baris</b>, dan <b>− Kolom</b> bekerja di sel yang sedang diisi. Baris pertama bisa dijadikan judul kolom. Klik <b>Pas isi</b> di atas sebuah kolom agar lebarnya mengikuti isinya, misalnya kolom <i>No.</i>; kolom lain mengisi sisa lebar halaman. <b>Sesuai isi</b> dan <b>Selebar kertas</b> mengatur semua kolom sekaligus.</p>
     <h3>Gambar</h3>
     <p>Klik <b>Tambah → Gambar</b>, seret gambar ke kolom tulis, atau tempel (Ctrl/⌘ + V). Lebar, posisi, dan keterangannya bisa diatur.</p>
     <h3>Menyimpan</h3>
@@ -378,6 +408,10 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
   const JENIS = { judul: 'Judul', subjudul: 'Subjudul', paragraf: 'Paragraf', daftar: 'Daftar butir', nomor: 'Daftar nomor' };
   const LIST = { daftar: 'ul', nomor: 'ol' };
   const butir = t => t.split('\n').map(x => x.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '').trim()).filter(Boolean);
+  const MAKS_KOLOM = 8, MAKS_BARIS = 60;
+  const tabelBaru = () => ({ sel: [['', '', ''], ['', '', ''], ['', '', '']], kepala: true });
+  const pasDari = b => b.sel[0].map((_, i) => !!(b.pas && b.pas[i]));
+  const adaIsi = b => b.jenis === 'gambar' ? !!b.gambar : b.jenis === 'tabel' ? b.sel.some(r => r.some(x => x.trim())) : !!b.teks.trim();
   const SETELAN = { pasangan: true, ukuran: 18, rata: 'kiri', latin: false };
   const lacak = (n, d) => window.lacak?.(n, d);
   const IK = {
@@ -462,16 +496,27 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
           + (ket ? `<figcaption><span class="aks-teks">${fAks(ket)}</span>${s.latin ? `<span class="lat" lang="su-Latn">${fLat(ket)}</span>` : ''}</figcaption>` : '') + '</figure>';
         continue;
       }
+      if (b.jenis === 'tabel') {
+        if (!adaIsi(b)) { h += `<div data-id="${b.id}" class="b-kosong${sel}"></div>`; continue; }
+        h += `<div data-id="${b.id}" class="b-tabel${sel}"${gayaUkuran(b)}>${htmlTabel(b, s.latin)}</div>`; continue;
+      }
       if (!b.teks.trim()) { h += `<div data-id="${b.id}" class="b-kosong${sel}"></div>`; continue; }
       if (LIST[b.jenis]) { h += `<div data-id="${b.id}" class="b-${b.jenis}${sel}"${gayaUkuran(b)}>${htmlDaftar(b, s.latin)}</div>`; continue; }
       const tag = { judul: 'h2', subjudul: 'h3', paragraf: 'p' }[b.jenis];
       h += `<div data-id="${b.id}" class="b-${b.jenis}${sel}"${gayaUkuran(b)}><${tag} class="aks-teks">${fAks(b.teks)}</${tag}>${s.latin ? `<p class="lat" lang="su-Latn">${fLat(b.teks)}</p>` : ''}</div>`;
     }
-    kertas.innerHTML = dok.blok.some(b => b.jenis === 'gambar' ? b.gambar : b.teks.trim()) ? h : '<p class="kosong-info">Kertas masih kosong. Mulailah menulis di kolom Tulis.</p>';
+    kertas.innerHTML = dok.blok.some(adaIsi) ? h : '<p class="kosong-info">Kertas masih kosong. Mulailah menulis di kolom Tulis.</p>';
     pasKertas();
   };
   const htmlDaftar = (b, latin) => `<${LIST[b.jenis]} class="aks-daftar">` + butir(b.teks).map((x, i) =>
     `<li><span class="penanda aks-teks">${b.jenis === 'nomor' ? aks(String(i + 1)) : '•'}</span><span class="isi"><span class="aks-teks">${fAks(x)}</span>${latin ? `<span class="lat" lang="su-Latn">${fLat(x)}</span>` : ''}</span></li>`).join('') + `</${LIST[b.jenis]}>`;
+  const htmlTabel = (b, latin) => {
+    const pas = pasDari(b), semua = pas.every(Boolean), campur = !semua && pas.some(Boolean);
+    const sel = (x, tag, i) => `<${tag}${campur && pas[i] ? ' class="pas"' : ''}>${x.trim() ? `<span class="aks-teks">${fAks(x)}</span>${latin ? `<span class="lat" lang="su-Latn">${fLat(x)}</span>` : ''}` : ''}</${tag}>`;
+    const baris = (r, tag) => `<tr>${r.map((x, i) => sel(x, tag, i)).join('')}</tr>`;
+    const [a, ...sisa] = b.sel;
+    return `<table class="aks-tabel${semua ? ' isi' : ''}">` + (b.kepala ? `<thead>${baris(a, 'th')}</thead><tbody>${sisa.map(r => baris(r, 'td')).join('')}</tbody>` : `<tbody>${b.sel.map(r => baris(r, 'td')).join('')}</tbody>`) + '</table>';
+  };
   const kertasNanti = () => { clearTimeout(tKertas); tKertas = setTimeout(gambarKertas, 60); };
   const pasKertas = () => { kertas.style.zoom = ''; const w = $('hasil').clientWidth - 40; if (w <= 0) return; const z = Math.min(1, w / kertas.offsetWidth); kertas.style.zoom = z < 1 ? z.toFixed(3) : ''; };
   addEventListener('resize', pasKertas);
@@ -481,13 +526,23 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
   const indeks = id => dok.blok.findIndex(b => b.id === id);
   const blokDari = el => { const k = el.closest('.blok'); return k && dok.blok[indeks(k.dataset.id)]; };
   const kartu = (b, i, n) => {
-    const pilih = b.jenis === 'gambar' ? '<span class="label-gbr">Gambar</span>'
+    const pilih = b.jenis === 'gambar' ? '<span class="label-gbr">Gambar</span>' : b.jenis === 'tabel' ? '<span class="label-gbr">Tabel</span>'
       : `<select data-aksi="jenis" aria-label="Jenis blok">${Object.entries(JENIS).map(([k, v]) => `<option value="${k}"${k === b.jenis ? ' selected' : ''}>${v}</option>`).join('')}</select>`;
     const ukuran = b.jenis === 'gambar' ? '' : `<select class="ukuran" data-aksi="ukuran" aria-label="Ukuran huruf blok ini">${[['kecil', 'Kecil'], ['normal', 'Normal'], ['besar', 'Besar'], ['sangat-besar', 'Sangat besar']].map(([k, v]) => `<option value="${k}"${k === (b.ukuran || 'normal') ? ' selected' : ''}>${v}</option>`).join('')}</select>`;
     const kepala = `<div class="blok-kepala">${pilih}${ukuran}<span class="alat">`
       + `<button type="button" class="mini" data-aksi="naik" aria-label="Pindahkan ke atas"${i ? '' : ' disabled'}>${IK.naik}</button>`
       + `<button type="button" class="mini" data-aksi="turun" aria-label="Pindahkan ke bawah"${i < n - 1 ? '' : ' disabled'}>${IK.turun}</button>`
       + `<button type="button" class="mini" data-aksi="hapus" aria-label="Hapus blok">${IK.hapus}</button></span></div>`;
+    if (b.jenis === 'tabel') {
+      const nb = b.sel.length, nk = b.sel[0].length, pas = pasDari(b), semua = pas.every(Boolean), tanpa = !pas.some(Boolean);
+      const atasKisi = pas.map((p, ci) => `<button type="button" class="pas-kolom" data-aksi="pas" data-c="${ci}" aria-pressed="${p}" title="Lebar kolom ${ci + 1} menyesuaikan isinya">Pas isi</button>`).join('');
+      const kisi = atasKisi + b.sel.map((r, ri) => r.map((x, ci) => `<div class="kotak${b.kepala && !ri ? ' kepala-sel' : ''}"><input type="text" data-aksi="sel" data-r="${ri}" data-c="${ci}" value="${esc(x)}" aria-label="Baris ${ri + 1}, kolom ${ci + 1}" spellcheck="false"${b.kepala && !ri ? ' placeholder="Judul kolom"' : ''}>${TOMBOL_E}</div>`).join('')).join('');
+      return `<div class="blok" data-id="${b.id}" data-jenis="tabel">${kepala}<div class="tabel-sunting"><div class="kisi" style="--kolom:${nk}">${kisi}</div></div>`
+        + `<div class="tabel-atur"><button type="button" data-aksi="baris+"${nb >= MAKS_BARIS ? ' disabled' : ''}>+ Baris</button><button type="button" data-aksi="kolom+"${nk >= MAKS_KOLOM ? ' disabled' : ''}>+ Kolom</button>`
+        + `<button type="button" data-aksi="baris-"${nb <= 1 ? ' disabled' : ''} title="Hapus baris yang sedang diisi">− Baris</button><button type="button" data-aksi="kolom-"${nk <= 1 ? ' disabled' : ''} title="Hapus kolom yang sedang diisi">− Kolom</button>`
+        + `<label><input type="checkbox" data-aksi="kepala"${b.kepala ? ' checked' : ''}> Baris pertama judul kolom</label>`
+        + `<div class="lebar-baris"><span>Lebar kolom</span><div class="seg" role="group" aria-label="Lebar kolom">${[['penuh', 'Selebar kertas'], ['isi', 'Sesuai isi']].map(([k, v]) => `<button type="button" data-aksi="lebar-tabel" data-nilai="${k}" aria-pressed="${k === 'isi' ? semua : tanpa}">${v}</button>`).join('')}</div></div></div></div>`;
+    }
     if (b.jenis === 'gambar') {
       const isi = b.gambar
         ? `<div class="gbr-isi"><img src="${url(b.gambar)}" alt=""><div class="gbr-atur">`
@@ -525,7 +580,7 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
   const berubah = () => { kertasNanti(); simpan(); };
 
   const tambah = (jenis, setelah = fokusId, isi = {}) => {
-    const b = jenis === 'gambar' ? { id: idBaru(), jenis, gambar: null, lebar: 100, rata: 'tengah', ket: '', ...isi } : { id: idBaru(), jenis, teks: '', ...isi };
+    const b = jenis === 'gambar' ? { id: idBaru(), jenis, gambar: null, lebar: 100, rata: 'tengah', ket: '', ...isi } : jenis === 'tabel' ? { id: idBaru(), jenis, ...tabelBaru(), ...isi } : { id: idBaru(), jenis, teks: '', ...isi };
     const i = indeks(setelah);
     dok.blok.splice(i < 0 ? dok.blok.length : i + 1, 0, b);
     gambarDaftar(); berubah(); fokuskan(b.id);
@@ -563,6 +618,19 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
       b.teks = t.value; tinggi(t); cuplik(t); berubah();
     }
     else if (t.dataset.aksi === 'ket') { betulkanE(t); b.ket = t.value; berubah(); }
+    else if (t.dataset.aksi === 'sel') { betulkanE(t); b.sel[+t.dataset.r][+t.dataset.c] = t.value; berubah(); }
+  });
+  // Tabel: fokus ke sel tertentu
+  const fokusSel = (id, r, c) => { const f = daftar.querySelector(`.blok[data-id="${id}"] input[data-r="${r}"][data-c="${c}"]`); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); kotakTerakhir = f; } };
+  // Enter di sel tabel: turun ke baris berikutnya (baris baru bila sudah di bawah)
+  daftar.addEventListener('keydown', e => {
+    const t = e.target; if (e.key !== 'Enter' || t.dataset.aksi !== 'sel' || e.isComposing) return;
+    const b = blokDari(t); if (!b) return;
+    e.preventDefault();
+    const r = +t.dataset.r + (e.shiftKey ? -1 : 1), c = +t.dataset.c;
+    if (r < 0) return;
+    if (r >= b.sel.length) { if (b.sel.length >= MAKS_BARIS) return; b.sel.push(b.sel[0].map(() => '')); gambarDaftar(); berubah(); }
+    fokusSel(b.id, r, c);
   });
   // Enter di baris kosong terakhir sebuah daftar: keluar dan mulai paragraf baru
   daftar.addEventListener('keydown', e => {
@@ -576,12 +644,14 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
   daftar.addEventListener('change', e => {
     const t = e.target, b = blokDari(t); if (!b) return;
     if (t.dataset.aksi === 'ukuran') { b.ukuran = t.value; berubah(); return; }
+    if (t.dataset.aksi === 'kepala') { b.kepala = t.checked; gambarDaftar(); berubah(); return; }
     if (t.dataset.aksi !== 'jenis') return;
     b.jenis = t.value; gambarDaftar(); berubah(); fokuskan(b.id);
   });
   daftar.addEventListener('focusin', e => { const b = blokDari(e.target); if (b && b.id !== fokusId) { fokusId = b.id; tandaiFokus(); } });
 
   let dihapus = null;
+  const pesanUrung = (b, balikkan) => pesan('Isi tabel dihapus.', 'Urungkan', () => { if (!dok.blok.includes(b)) return; balikkan(); gambarDaftar(); berubah(); fokuskan(b.id); });
   daftar.addEventListener('click', e => {
     const t = e.target.closest('[data-aksi]'); if (!t || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.tagName === 'INPUT') return;
     const b = blokDari(t); if (!b) return;
@@ -600,6 +670,20 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
     } else if (a === 'lebar') { b.lebar = +t.dataset.nilai; gambarDaftar(); berubah(); }
     else if (a === 'posisi') { b.rata = t.dataset.nilai; gambarDaftar(); berubah(); }
     else if (a === 'pilih-gbr') pilihGambar(b.id);
+    else if (a === 'lebar-tabel') { if (t.dataset.nilai === 'isi') b.pas = b.sel[0].map(() => true); else delete b.pas; gambarDaftar(); berubah(); }
+    else if (a === 'pas') { const p = pasDari(b), c = +t.dataset.c; p[c] = !p[c]; if (p.some(Boolean)) b.pas = p; else delete b.pas; gambarDaftar(); berubah(); daftar.querySelector(`.blok[data-id="${b.id}"] [data-aksi="pas"][data-c="${c}"]`)?.focus(); }
+    else if (/^(baris|kolom)[+-]$/.test(a)) {
+      // Sel yang terakhir diisi di tabel ini menentukan baris/kolom yang ditambah atau dihapus
+      const k = kotakTerakhir && kotakTerakhir.dataset.aksi === 'sel' && blokDari(kotakTerakhir) === b ? kotakTerakhir : null;
+      const nb = b.sel.length, nk = b.sel[0].length;
+      let r = k ? +k.dataset.r : nb - 1, c = k ? +k.dataset.c : nk - 1;
+      if (a === 'baris+' && nb < MAKS_BARIS) { b.sel.splice(r + 1, 0, Array(nk).fill('')); r++; }
+      else if (a === 'kolom+' && nk < MAKS_KOLOM) { const p = pasDari(b); b.sel.forEach(x => x.splice(c + 1, 0, '')); if (b.pas) { p.splice(c + 1, 0, false); b.pas = p; } c++; }
+      else if (a === 'baris-' && nb > 1) { const ri = r, lama = b.sel.splice(r, 1)[0]; r = Math.min(r, nb - 2); if (lama.some(x => x.trim())) pesanUrung(b, () => b.sel.splice(ri, 0, lama)); }
+      else if (a === 'kolom-' && nk > 1) { const salinan = { sel: b.sel.map(x => [...x]), pas: b.pas && [...b.pas] }; const p = pasDari(b); p.splice(c, 1); if (p.some(Boolean)) b.pas = p; else delete b.pas; const isi = b.sel.some(x => x[c].trim()); b.sel.forEach(x => x.splice(c, 1)); c = Math.min(c, nk - 2); if (isi) pesanUrung(b, () => { b.sel = salinan.sel; if (salinan.pas) b.pas = salinan.pas; else delete b.pas; }); }
+      else return;
+      gambarDaftar(); berubah(); fokusSel(b.id, r, c);
+    }
     else if (a === 'e') { const f = t.closest('.kotak').querySelector('textarea, input'); f.focus(); f.setRangeText('é', f.selectionStart, f.selectionEnd, 'end'); f.dispatchEvent(new Event('input', { bubbles: true })); }
   });
   document.querySelectorAll('[data-tambah]').forEach(t => t.addEventListener('click', () => {
@@ -734,7 +818,7 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
     if (tSimpan) await simpanSekarang();
     const semua = (await semuaDB()).sort((a, b) => b.diubah - a.diubah);
     $('daftar-dok').innerHTML = semua.length ? semua.map(d => {
-      const n = d.blok.filter(b => b.jenis !== 'gambar' ? b.teks.trim() : b.gambar).length;
+      const n = d.blok.filter(adaIsi).length;
       return `<li class="${d.id === dok.id ? 'ini' : ''}"><div class="info"><b>${esc(d.judul || 'Tanpa judul')}</b><small>${tanggal(d.diubah)} · ${n} bagian${d.id === dok.id ? ' · sedang dibuka' : ''}</small></div>`
         + (d.id === dok.id ? '' : `<button type="button" class="tbl" data-buka="${d.id}">Buka</button>`)
         + `<button type="button" class="tbl" data-hapus="${d.id}" aria-label="Hapus ${esc(d.judul || 'dokumen')}">${IK.hapus}</button></li>`;
@@ -773,7 +857,13 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
       const isi = JSON.parse(await f.text());
       if (isi.format !== 'dokumen-aksara-sunda' || !Array.isArray(isi.blok)) throw new Error();
       const blok = await Promise.all(isi.blok.map(async b => {
-        const j = ['judul', 'subjudul', 'paragraf', 'daftar', 'nomor', 'gambar'].includes(b.jenis) ? b.jenis : 'paragraf';
+        const j = ['judul', 'subjudul', 'paragraf', 'daftar', 'nomor', 'gambar', 'tabel'].includes(b.jenis) ? b.jenis : 'paragraf';
+        if (j === 'tabel') {
+          const rows = (Array.isArray(b.sel) ? b.sel : []).filter(Array.isArray).slice(0, MAKS_BARIS);
+          const nk = Math.min(MAKS_KOLOM, Math.max(1, ...rows.map(x => x.length)));
+          const sel = rows.length ? rows.map(x => Array.from({ length: nk }, (_, i) => String(x[i] ?? ''))) : tabelBaru().sel;
+          return { id: idBaru(), jenis: j, sel, kepala: b.kepala !== false, ...(b.lebar === 'isi' ? { pas: sel[0].map(() => true) } : Array.isArray(b.pas) && b.pas.some(Boolean) ? { pas: sel[0].map((_, i) => b.pas[i] === true) } : {}), ...(SKALA[b.ukuran] ? { ukuran: b.ukuran } : {}) };
+        }
         if (j !== 'gambar') return { id: idBaru(), jenis: j, teks: String(b.teks || ''), ...(SKALA[b.ukuran] ? { ukuran: b.ukuran } : {}) };
         const g = typeof b.gambar === 'string' && b.gambar.startsWith('data:image/') ? await (await fetch(b.gambar)).blob() : null;
         return { id: idBaru(), jenis: j, gambar: g, lebar: [25, 50, 75, 100].includes(b.lebar) ? b.lebar : 100, rata: ['kiri', 'tengah', 'kanan'].includes(b.rata) ? b.rata : 'tengah', ket: String(b.ket || '') };
@@ -785,7 +875,7 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
   });
   $('dok-salin').addEventListener('click', async () => {
     const A = x => alihAksara(x, { pasangan: dok.setelan.pasangan });
-    const teks = dok.blok.filter(b => b.jenis !== 'gambar' && b.teks.trim()).map(b => LIST[b.jenis] ? butir(b.teks).map((x, i) => (b.jenis === 'nomor' ? A(String(i + 1)) : '•') + ' ' + A(polos(x))).join('\n') : A(polos(b.teks))).join('\n\n');
+    const teks = dok.blok.filter(b => b.jenis !== 'gambar' && adaIsi(b)).map(b => b.jenis === 'tabel' ? b.sel.filter(r => r.some(x => x.trim())).map(r => r.map(x => A(polos(x))).join('\t')).join('\n') : LIST[b.jenis] ? butir(b.teks).map((x, i) => (b.jenis === 'nomor' ? A(String(i + 1)) : '•') + ' ' + A(polos(x))).join('\n') : A(polos(b.teks))).join('\n\n');
     if (!teks) { pesan('Belum ada teks untuk disalin.'); return; }
     try { await navigator.clipboard.writeText(teks); lacak('dokumen_salin'); pesan('Teks aksara disalin. Di Word, pakai font Sunda Pasangan agar tampil benar.'); }
     catch { pesan('Tidak bisa menyalin otomatis di browser ini.'); }
