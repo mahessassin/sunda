@@ -94,7 +94,9 @@
     t.setAttribute('aria-label', 'Traktir kopi untuk pembuatnya di Saweria (tab baru)');
     t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span>Traktir kopi</span>';
     document.body.append(t);
-    const cek = () => t.classList.toggle('tampil', scrollY > 320 && !document.body.classList.contains('ada-izin'));
+    // Halaman aplikasi (body.app, misalnya Dokumen) tidak menggulir jendela: tombol langsung tampil
+    const app = document.body.classList.contains('app');
+    const cek = () => t.classList.toggle('tampil', (app || scrollY > 320) && !document.body.classList.contains('ada-izin'));
     addEventListener('scroll', cek, { passive: true }); cek();
     t.addEventListener('click', () => window.lacak?.('saweria_klik', { tempat: 'melayang', halaman: location.pathname }));
   }
