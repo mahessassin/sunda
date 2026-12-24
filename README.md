@@ -3,6 +3,7 @@
 Kode sumber situs **[aksara.terus.in/sunda](https://aksara.terus.in/sunda/)**: alat dan materi gratis untuk menulis dan belajar aksara Sunda.
 
 - **Alih aksara**: ubah tulisan Latin ke aksara Sunda dan sebaliknya, dengan pasangan atau pamaéh, lalu jadikan gambar.
+- **Dokumen**: tulis dokumen panjang dalam aksara Sunda, lengkap dengan judul, daftar, tebal/miring, tautan, dan gambar, lalu cetak atau simpan PDF. Dokumen hanya disimpan di perangkat pengguna.
 - **Belajar**: 7 pelajaran singkat, dari swara sampai membaca paribasa.
 - **Bacaan**: kakawihan (lagu anak Sunda) dalam aksara Sunda, lengkap dengan arti.
 - **Lembar kerja**: pembuat soal latihan untuk dicetak, dengan kunci jawaban.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pasang menu atas (versi bahasa Indonesia) di semua halaman.
 
-Menu: Alih aksara · Font · Keyboard · Belajar ▾ (7 Pelajaran, Bacaan, Lembar kerja, Namaku) · Unduh font.
+Menu: Alih aksara · Dokumen · Font · Keyboard · Belajar ▾ (7 Pelajaran, Bacaan, Lembar kerja, Namaku) · Unduh font.
 Di ponsel menjadi tombol ☰. Tombol "Unduh font" yang sudah ada di tiap halaman dipertahankan apa adanya.
 Versi bahasa Sunda (su/) sengaja TIDAK disentuh.
 
@@ -42,6 +42,7 @@ def menu(ind, akar, merek, unduh, aktif=None, saat_ini=None, utama=False):
         f'{i2}<button type="button" class="burger" aria-expanded="false" aria-controls="menu-utama" aria-label="Buka menu">{BURGER}</button>',
         f'{i2}<ul id="menu-utama">',
         f'{i3}<li class="teks"><a href="{h}#alat">Alih aksara</a></li>',
+        f'{i3}<li class="teks"><a href="{akar}dokumen/">Dokumen</a></li>',
         f'{i3}<li class="teks"><a href="{h}#font">Font</a></li>',
         f'{i3}<li class="teks"><a href="{h}#keyboard">Keyboard</a></li>',
         f'{i3}<li class="teks turun"><button type="button" class="buka-turun{kls}" aria-expanded="false" aria-controls="menu-belajar">Belajar{PANAH}</button>',
