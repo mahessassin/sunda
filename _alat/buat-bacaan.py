@@ -150,11 +150,18 @@ ${jsonld}
 <header><div class="wrap">
   <nav class="atas" aria-label="Utama">
     <a class="merek" href="../../"><span class="aks" aria-hidden="true">ᮃ</span>Alih aksara Sunda</a>
-    <ul>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu-utama" aria-label="Buka menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="garis-buka" d="M4 7h16M4 12h16M4 17h16"/><path class="garis-tutup" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <ul id="menu-utama">
       <li class="teks"><a href="../../#alat">Alih aksara</a></li>
-      <li class="teks"><a href="../../belajar/">Belajar</a></li>
-      <li class="teks"><a href="../" aria-current="true">Bacaan</a></li>
-      <li class="teks"><a href="../../lembar-kerja/">Lembar kerja</a></li>
+      <li class="teks"><a href="../../#font">Font</a></li>
+      <li class="teks"><a href="../../#keyboard">Keyboard</a></li>
+      <li class="teks turun"><button type="button" class="buka-turun aktif" aria-expanded="false" aria-controls="menu-belajar">Belajar<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <ul class="turun-isi" id="menu-belajar">
+        <li><a href="../../belajar/"><b>7 Pelajaran</b><small>Belajar aksara Sunda dari nol</small></a></li>
+        <li><a href="../../bacaan/" aria-current="true"><b>Bacaan</b><small>Kakawihan dalam aksara Sunda</small></a></li>
+        <li><a href="../../lembar-kerja/"><b>Lembar kerja</b><small>Soal latihan dan kunci jawaban</small></a></li>
+        <li><a href="../../namaku/"><b>Namaku</b><small>Kartu nama dan stiker untuk anak</small></a></li>
+      </ul></li>
       <li><a class="unduh" href="https://github.com/mahessassin/sunda-pasangan/releases/download/v1.102/SundaPasangan-1.102.zip">Unduh font</a></li>
     </ul>
   </nav>
@@ -269,11 +276,18 @@ ${jsonld}
 <header><div class="wrap">
   <nav class="atas" aria-label="Utama">
     <a class="merek" href="../"><span class="aks" aria-hidden="true">ᮃ</span>Alih aksara Sunda</a>
-    <ul>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu-utama" aria-label="Buka menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="garis-buka" d="M4 7h16M4 12h16M4 17h16"/><path class="garis-tutup" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <ul id="menu-utama">
       <li class="teks"><a href="../#alat">Alih aksara</a></li>
-      <li class="teks"><a href="../belajar/">Belajar</a></li>
-      <li class="teks"><a href="./" aria-current="page">Bacaan</a></li>
-      <li class="teks"><a href="../lembar-kerja/">Lembar kerja</a></li>
+      <li class="teks"><a href="../#font">Font</a></li>
+      <li class="teks"><a href="../#keyboard">Keyboard</a></li>
+      <li class="teks turun"><button type="button" class="buka-turun aktif" aria-expanded="false" aria-controls="menu-belajar">Belajar<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <ul class="turun-isi" id="menu-belajar">
+        <li><a href="../belajar/"><b>7 Pelajaran</b><small>Belajar aksara Sunda dari nol</small></a></li>
+        <li><a href="../bacaan/" aria-current="page"><b>Bacaan</b><small>Kakawihan dalam aksara Sunda</small></a></li>
+        <li><a href="../lembar-kerja/"><b>Lembar kerja</b><small>Soal latihan dan kunci jawaban</small></a></li>
+        <li><a href="../namaku/"><b>Namaku</b><small>Kartu nama dan stiker untuk anak</small></a></li>
+      </ul></li>
       <li><a class="unduh" href="https://github.com/mahessassin/sunda-pasangan/releases/download/v1.102/SundaPasangan-1.102.zip">Unduh font</a></li>
     </ul>
   </nav>

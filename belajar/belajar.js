@@ -111,3 +111,16 @@
     window.lacak = (n, p) => gtag('event', n, p);
   }
 })();
+
+// Menu atas: Belajar ▾ dan tombol ☰ di ponsel
+(() => {
+  const nav = document.querySelector('nav.atas'); if (!nav || !nav.querySelector('.burger')) return;
+  const burger = nav.querySelector('.burger'), turun = nav.querySelector('.buka-turun');
+  const tutup = () => { nav.classList.remove('terbuka'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Buka menu'); turun?.setAttribute('aria-expanded', 'false'); };
+  burger.addEventListener('click', () => { const b = !nav.classList.contains('terbuka'); tutup(); if (b) { nav.style.setProperty('--atas-panel', Math.round(nav.getBoundingClientRect().bottom + 8) + 'px'); nav.classList.add('terbuka'); burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Tutup menu'); } });
+  turun?.addEventListener('click', () => turun.setAttribute('aria-expanded', turun.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) tutup(); });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) tutup(); });
+  addEventListener('scroll', () => { if (nav.classList.contains('terbuka')) tutup(); }, { passive: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && (nav.classList.contains('terbuka') || turun?.getAttribute('aria-expanded') === 'true')) { tutup(); (nav.classList.contains('terbuka') ? burger : turun)?.focus(); } });
+})();
