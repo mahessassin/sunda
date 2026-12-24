@@ -28,6 +28,11 @@ T = [
      'Pencét lila gambar (HP) atawa klik katuhu (komputer), tuluy pilih <b>Simpan gambar</b> atawa <b>Salin gambar</b>.'),
     ('. Di alat ini, ketik é dengan tombol <b>Sisipkan é</b>, atau ketik è yang otomatis menjadi é.',
      '. Dina alat ieu, ketik é ku tombol <b>Selapkeun é</b>, atawa ketik è anu otomatis jadi é.'),
+    # Tautan ke pelajaran (halaman belajar hanya berbahasa Indonesia)
+    ('Klik huruf untuk menambahkannya ke kotak Latin. Baru mulai? Ikuti <a href="belajar/">7 pelajaran gratis belajar aksara Sunda</a>.',
+     'Klik hurup pikeun nambahkeun kana kotak Latin. Anyar mimiti? Turutan <a href="../belajar/" hreflang="id">7 palajaran gratis diajar aksara Sunda</a> (basa Indonésia).'),
+    ('<li class="teks"><a href="belajar/">Belajar</a></li>', '<li class="teks"><a href="../belajar/" hreflang="id">Diajar</a></li>'),
+    ('<a href="belajar/">Belajar</a>', '<a href="../belajar/" hreflang="id">Diajar</a>'),
     # ---------- Kepala halaman ----------
     ('<html lang="id">', '<html lang="su">'),
     ('<title>Alih Aksara Sunda Online: Latin ke Aksara Sunda dan Sebaliknya</title>',
@@ -262,7 +267,6 @@ T = [
 
     # ---------- Huruf ----------
     ('<h2>Huruf dan rarangkén</h2>', '<h2>Hurup jeung rarangkén</h2>'),
-    ('Klik huruf untuk menambahkannya ke kotak Latin.', 'Klik hurup pikeun nambahkeun kana kotak Latin.'),
     ('<small>tanda vokal dan konsonan</small>', '<small>tanda vokal jeung konsonan</small>'),
 
     # ---------- Tanya jawab ----------

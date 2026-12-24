@@ -1,0 +1,170 @@
+/* Belajar aksara Sunda · gaya bersama untuk semua halaman pelajaran
+   Warna dan huruf mengikuti halaman alih aksara (../index.html). */
+@font-face{font-family:'Sunda Pasangan';src:url('../fonts/SundaPasanganVariable.woff2?v=1.102') format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+20,U+A0,U+200C,U+200D,U+25CC,U+1B80-1BBF,U+1CC0-1CC7}
+:root{color-scheme:light dark;
+ --hero:light-dark(#e3eade,#141e18);--g1:light-dark(#9db699,#56755e);--g4:light-dark(#d2dfcd,#263a2e);
+ --aksen:light-dark(#4d7c5f,#a3cdb0);--aksen-ink:light-dark(#ffffff,#10201a);
+ --bg:light-dark(#f6f4ee,#0f1712);--card:light-dark(#fdfcf8,#17221c);--ink:light-dark(#24372d,#e6ede6);
+ --soft:light-dark(#6c7a70,#a3b3a7);--line:light-dark(#dfe4d6,#2a3a30);--hover:light-dark(#eef3ea,#1e2c24);
+ --aks:light-dark(#24372d,#eef3ee);--sorot:light-dark(#b5620f,#f2b25c);
+ --benar:light-dark(#2f7a4b,#8fd3a6);--salah:light-dark(#a3243b,#f0a1ad);
+ --serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3,.angka,.pager,.daftar,.latihan{font-variant-numeric:lining-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.sempit{max-width:760px}
+.aks{font-family:'Sunda Pasangan','Noto Sans Sundanese',sans-serif;font-weight:400}
+a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--g1)}
+a:hover{text-decoration-color:var(--aksen)}
+:focus-visible{outline:2px solid var(--aksen);outline-offset:3px}
+
+/* Kepala */
+header{background:var(--hero);padding:20px 0 clamp(36px,6vw,64px);position:relative;overflow:hidden}
+header::after{content:'';position:absolute;inset:auto 0 0;height:56px;background:var(--g4);clip-path:polygon(0 70%,18% 52%,30% 58%,48% 22%,66% 20%,82% 50%,100% 62%,100% 100%,0 100%);opacity:.7;pointer-events:none}
+header .wrap{position:relative;z-index:1}
+nav.atas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(28px,5vw,48px)}
+nav.atas .merek{display:flex;align-items:baseline;gap:8px;font:500 22px var(--serif);color:var(--ink);text-decoration:none}
+nav.atas .merek .aks{font-size:20px;color:var(--aksen)}
+nav.atas ul{display:flex;align-items:center;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav.atas ul a:not(.unduh){color:var(--soft);text-decoration:none;font-size:14px;padding:10px 0}
+nav.atas ul a:not(.unduh):hover,nav.atas ul a[aria-current]{color:var(--ink)}
+@media (max-width:640px){nav.atas li.teks{display:none}}
+a.unduh{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--aksen);color:var(--aksen-ink);font:600 14px var(--sans);text-decoration:none;box-shadow:0 6px 16px -8px #24372d66}
+a.unduh:hover{filter:brightness(1.08)}
+.jejak{font-size:13px;color:var(--soft);margin:0 0 14px}
+.jejak a{color:var(--soft)}
+.kicker{display:flex;align-items:baseline;gap:10px;color:var(--aksen);font-weight:600;font-size:14px;margin:0}
+.kicker .aks{font-size:18px}
+h1{font:400 clamp(44px,7vw,76px)/1.02 var(--serif);margin:10px 0 0;letter-spacing:-.01em}
+h1 i{color:var(--aksen)}
+h1 .aks{font-size:.62em;color:var(--aksen);margin-left:.2em;letter-spacing:0}
+.lead{max-width:56ch;margin:16px 0 0;font-size:18px;color:var(--soft)}
+.lead b{color:var(--ink);font-weight:600}
+
+/* Isi */
+main{padding:clamp(32px,5vw,56px) 0 clamp(48px,7vw,80px)}
+section+section{margin-top:clamp(40px,6vw,64px)}
+h2{font:400 clamp(30px,4vw,42px)/1.1 var(--serif);margin:0 0 12px}
+h3{font:600 17px var(--sans);margin:28px 0 8px}
+p{margin:0 0 14px}
+.cat{color:var(--soft);font-size:14px}
+span.garis{margin:0 .12em;font-family:var(--sans);font-weight:300}
+mark{background:none;color:var(--sorot);font-weight:600;text-decoration:underline 2px var(--sorot);text-underline-offset:3px}
+.aks mark{font-weight:inherit;text-decoration:none}
+kbd{font:500 13px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--card)}
+
+/* Aturan bergambar */
+.aturan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:18px 0 8px}
+.aturan>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.aturan h3{margin:0 0 6px;font-size:15px}
+.aturan>div>:last-child{margin-bottom:0}
+.aturan .no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--aksen);color:var(--aksen-ink);font-size:13px;margin-right:8px}
+.contoh-baris{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.kata{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.kata .aks{font-size:30px;line-height:1.5;color:var(--aks)}
+.kata i{font:italic 500 18px var(--serif);color:var(--soft)}
+.kata small{font-size:12px;color:var(--soft);line-height:1.3}
+
+/* Kartu huruf */
+.swara{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:18px}
+.huruf{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
+.huruf>.aks{grid-row:span 2;font-size:64px;line-height:1.25;color:var(--aksen);min-width:1.1em;text-align:center}
+.huruf b{font:italic 500 28px/1 var(--serif)}
+.huruf small{color:var(--soft);font-size:13px;line-height:1.35}
+.huruf small b.nama{font:600 14px var(--sans);color:var(--ink)}
+.aturan .cat .aks{font-size:24px;color:var(--aksen)}
+.huruf .contoh-baris{grid-column:1/-1;margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}
+.huruf .kata .aks{font-size:26px}
+.huruf .kata i{font-size:16px}
+
+/* Kisi ngalagena: tiga sejajar mengikuti urutan baku ka-ga-nga, ca-ja-nya, … */
+.ngalagena{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.ng{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.ng>.aks{font-size:52px;line-height:1.3;color:var(--aksen)}
+.ng>b{font:italic 500 24px/1 var(--serif)}
+.ng .kata{align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);width:100%}
+.ng .kata .aks{font-size:22px}
+.ng .kata i{font-size:15px}
+.ng.serapan>.aks{color:var(--ink)}
+.ngalagena.lima{grid-template-columns:repeat(5,1fr)}
+@media (max-width:420px){.ng>.aks{font-size:42px}.ng{padding:10px 6px 8px}.ngalagena.lima{gap:6px}.lima .ng>.aks{font-size:34px}.lima .ng .kata .aks{font-size:17px}.lima .ng .kata i{font-size:13px}}
+.kata-baris{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0}
+
+/* Tabel perbandingan pamaéh dan pasangan */
+.banding{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.banding th,.banding td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.banding tr:last-child td{border-bottom:0}
+.banding th{font:600 13px var(--sans);color:var(--soft);background:var(--hover)}
+.banding td.aks{font-size:30px;line-height:1.6;color:var(--aks)}
+.banding td i{font:italic 500 19px var(--serif)}
+.banding small{display:block;color:var(--soft);font-size:12px}
+
+/* Kotak catatan */
+.catatan{border-left:3px solid var(--aksen);background:var(--hover);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}
+.catatan p:last-child{margin:0}
+.tiga-e{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:16px 0}
+.tiga-e>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center}
+.tiga-e .aks{display:block;font-size:52px;line-height:1.3;color:var(--aksen)}
+.tiga-e b{font:italic 500 24px var(--serif)}
+.tiga-e small{display:block;color:var(--soft);font-size:13px}
+
+/* Latihan */
+.latihan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:16px}
+.latihan-kepala{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.latihan-kepala h3{margin:0;font:400 26px var(--serif)}
+.skor{font-size:14px;color:var(--soft)}
+.skor b{color:var(--ink)}
+.soal{text-align:center;margin:18px 0 6px;min-height:120px;display:grid;place-items:center}
+.soal .aks{font-size:clamp(72px,12vw,104px);line-height:1.3;color:var(--aks)}
+.soal .lat{font:italic 500 clamp(56px,9vw,80px)/1.2 var(--serif)}
+.soal-ket{text-align:center;color:var(--soft);font-size:14px;margin:0 0 14px}
+.pilihan{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pilihan button{font:500 16px var(--sans);min-height:48px;min-width:64px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.pilihan button:hover:not(:disabled){border-color:var(--aksen);background:var(--hover)}
+.pilihan button i{font:italic 500 24px var(--serif)}
+.pilihan button.aks{font-family:'Sunda Pasangan','Noto Sans Sundanese',sans-serif;font-weight:400;font-size:40px;min-width:84px;min-height:72px;line-height:1}
+.pilihan button.benar{border-color:var(--benar);background:color-mix(in srgb,var(--benar) 14%,transparent);color:var(--benar)}
+.pilihan button.salah{border-color:var(--salah);background:color-mix(in srgb,var(--salah) 12%,transparent);color:var(--salah)}
+.pilihan button:disabled{cursor:default}
+.umpan{min-height:28px;text-align:center;font-weight:500;margin:14px 0 0}
+.umpan.benar{color:var(--benar)}.umpan.salah{color:var(--salah)}
+.latihan-bawah{display:flex;justify-content:center;gap:10px;margin-top:10px}
+button.utama,button.biasa{font:500 14px var(--sans);min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button.utama{background:var(--aksen);border-color:var(--aksen);color:var(--aksen-ink)}
+.selesai{text-align:center;padding:12px 0}
+.selesai .angka{font:400 64px/1 var(--serif)}
+
+/* Coba di alat */
+.coba{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;background:var(--hero);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.coba p{margin:0;max-width:52ch}
+.coba .aks{font-size:28px;color:var(--aksen)}
+a.tombol{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--aksen);color:var(--aksen-ink);font:600 15px var(--sans);text-decoration:none;white-space:nowrap}
+a.tombol:hover{filter:brightness(1.08)}
+
+/* Daftar pelajaran */
+.daftar{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.daftar a,.daftar .nanti{display:grid;grid-template-columns:48px 1fr auto;gap:4px 16px;align-items:center;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.daftar a:hover{border-color:var(--aksen);background:var(--hover)}
+.daftar .no{font:400 34px/1 var(--serif);font-variant-numeric:lining-nums;color:var(--aksen);text-align:center}
+.daftar b{font:500 22px/1.2 var(--serif)}
+.daftar b .aks{font-size:18px;color:var(--aksen);margin-left:8px}
+.daftar small{display:block;color:var(--soft);font-size:14px;line-height:1.45}
+.daftar .label{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.daftar a .label{border-color:var(--aksen);color:var(--aksen)}
+.daftar .nanti{opacity:.62}
+@media (max-width:520px){.daftar a,.daftar .nanti{grid-template-columns:36px 1fr;padding:14px 16px}.daftar .label{grid-column:2;justify-self:start}}
+
+/* Halaman sebelum/berikut */
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(40px,6vw,64px);padding-top:24px;border-top:1px solid var(--line)}
+.pager a,.pager span{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);font:500 20px var(--serif)}
+.pager small{font:500 12px var(--sans);color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
+.pager .kanan{text-align:right;margin-left:auto}
+.pager span{opacity:.55}
+
+footer{background:var(--hero);color:var(--soft);font-size:14px;padding:clamp(32px,5vw,48px) 0}
+footer a{color:var(--ink)}
+footer .aks{font-size:26px;color:var(--ink);display:block;margin-bottom:6px}
+
+/* Angka Latin selalu sejajar (properti font di atas menimpa pengaturan ini) */
+.soal .lat,.kata i,.ng>b,.pilihan button,.selesai .angka,.daftar .no,.banding td i{font-variant-numeric:lining-nums}

@@ -1,0 +1,101 @@
+/* Belajar aksara Sunda · skrip bersama untuk halaman pelajaran
+   Butuh ../transliterasi.js (window.AksaraSunda). */
+(() => {
+  const A = window.AksaraSunda;
+  const SWARA_SET = new Set(Object.values(A.SWARA));
+
+  // Contoh kata: <span class="kata" data-w="buah" data-sorot="swara"><i>bu<mark>a</mark>h</i></span>
+  // Aksaranya dibuat oleh mesin alih aksara yang sama dengan alatnya, huruf yang dibahas diberi tanda.
+  const SOROT = { swara: c => SWARA_SET.has(c) };
+  document.querySelectorAll('.kata[data-w]').forEach(el => {
+    const aks = A.alihAksara(el.dataset.w, { pasangan: true });
+    // data-sorot="swara" untuk semua swara, atau aksara tertentu, misalnya data-sorot="ᮊ"
+    const cocok = SOROT[el.dataset.sorot] || (el.dataset.sorot ? c => el.dataset.sorot.includes(c) : () => false);
+    const s = document.createElement('span');
+    s.className = 'aks'; s.lang = 'su-Sund';
+    // Kelompokkan aksara dasar dengan tanda yang menempel (rarangkén, pamaéh, pasangan + konsonan berikutnya)
+    // agar penanda tidak memutus bentuk hurufnya
+    const gugus = aks.match(/[\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BBF](?:\u1BAB[\u1B83-\u1BA0]|[\u1B80-\u1B82\u1BA1-\u1BAA\u1BAC\u1BAD])*|[\s\S]/g) || [];
+    for (const g of gugus) {
+      if ([...g].some(cocok)) { const m = document.createElement('mark'); m.textContent = g; s.append(m); }
+      else s.append(g);
+    }
+    el.prepend(s);
+  });
+
+  // <span data-aks="pamaéh"></span> → aksaranya diisi oleh mesin alih aksara (data-pamaeh: tanpa pasangan)
+  // Garis tegak pengapit angka tidak ada di font Sunda Pasangan; diberi jarak agar tidak menempel pada angkanya
+  const garis = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\|/g, '<span class="garis">|</span>');
+  window.latihan_garis = garis;
+  document.querySelectorAll('[data-aks]').forEach(el => { el.innerHTML = garis(A.alihAksara(el.dataset.aks, { pasangan: !el.hasAttribute('data-pamaeh') })); el.lang = 'su-Sund'; });
+
+  // ---------- Latihan pilihan ganda ----------
+  // buat() mengembalikan { soal: Node|string, ket, pilihan: [{ isi, benar, aks }] }
+  const acak = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  window.latihan = (wadah, { jumlah = 10, buat }) => {
+    const $ = s => wadah.querySelector(s);
+    let no = 0, skor = 0, terakhir = null;
+    const skorEl = $('.skor');
+    const tulisSkor = () => { skorEl.innerHTML = `Soal <b>${Math.min(no + 1, jumlah)}</b> dari ${jumlah} · benar <b>${skor}</b>`; };
+    const isi = $('.isi-latihan');
+    const mulai = () => { no = 0; skor = 0; soal(); };
+    const soal = () => {
+      let s; do { s = buat(); } while (jumlah > 1 && s.kunci === terakhir);
+      terakhir = s.kunci;
+      tulisSkor();
+      isi.innerHTML = '';
+      const tampil = document.createElement('div'); tampil.className = 'soal'; tampil.innerHTML = s.soal;
+      const ket = document.createElement('p'); ket.className = 'soal-ket'; ket.textContent = s.ket;
+      const pil = document.createElement('div'); pil.className = 'pilihan'; pil.setAttribute('role', 'group'); pil.setAttribute('aria-label', 'Pilihan jawaban');
+      const umpan = document.createElement('p'); umpan.className = 'umpan'; umpan.setAttribute('role', 'status');
+      const bawah = document.createElement('div'); bawah.className = 'latihan-bawah';
+      s.pilihan.forEach(p => {
+        const b = document.createElement('button'); b.type = 'button';
+        if (p.aks) { b.className = 'aks'; b.lang = 'su-Sund'; }
+        b.innerHTML = p.isi; if (p.label) b.setAttribute('aria-label', p.label);
+        b.addEventListener('click', () => {
+          pil.querySelectorAll('button').forEach(x => { x.disabled = true; });
+          const benar = s.pilihan.find(x => x.benar);
+          if (p.benar) { skor++; b.classList.add('benar'); umpan.className = 'umpan benar'; umpan.textContent = s.pujian || 'Benar!'; }
+          else {
+            b.classList.add('salah'); umpan.className = 'umpan salah';
+            umpan.textContent = s.koreksi || 'Belum tepat.';
+            pil.querySelectorAll('button')[s.pilihan.indexOf(benar)].classList.add('benar');
+          }
+          tulisSkor();
+          const lanjut = document.createElement('button'); lanjut.type = 'button'; lanjut.className = 'utama';
+          lanjut.textContent = no + 1 < jumlah ? 'Soal berikutnya' : 'Lihat hasil';
+          lanjut.addEventListener('click', () => { no++; no < jumlah ? soal() : hasil(); });
+          bawah.replaceChildren(lanjut); lanjut.focus();
+        });
+        pil.append(b);
+      });
+      isi.append(tampil, ket, pil, umpan, bawah);
+    };
+    const hasil = () => {
+      skorEl.textContent = 'Selesai';
+      const pesan = skor === jumlah ? 'Sempurna! Kamu sudah hafal.' : skor >= jumlah * .7 ? 'Bagus! Sedikit lagi hafal semua.' : 'Tidak apa-apa. Lihat lagi tabel di atas, lalu coba sekali lagi.';
+      isi.innerHTML = `<div class="selesai"><div class="angka">${skor}/${jumlah}</div><p>${pesan}</p></div>`;
+      const ulang = document.createElement('button'); ulang.type = 'button'; ulang.className = 'utama'; ulang.textContent = 'Ulangi latihan';
+      ulang.addEventListener('click', mulai);
+      const b = document.createElement('div'); b.className = 'latihan-bawah'; b.append(ulang);
+      isi.append(b);
+      window.lacak?.('latihan_selesai', { latihan: wadah.id, skor, jumlah });
+    };
+    window.latihan.acak = acak;
+    mulai();
+  };
+  window.latihan.acak = acak;
+
+  // ---------- Analytics: hanya kalau pengunjung sudah mengizinkan di halaman alih aksara ----------
+  const izin = (document.cookie.match(/(?:^|; )izin-analitik=(ya|tidak)/) || [])[1] || (() => { try { return localStorage.getItem('izin-analitik'); } catch (e) { return null; } })();
+  if (izin === 'ya' && /^https:$/.test(location.protocol) && /terus\.in$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    const sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://www.googletagmanager.com/gtm.js?id=G-HC21W2ZJ7P';
+    document.head.appendChild(sc);
+    window.lacak = (n, p) => gtag('event', n, p);
+  }
+})();
