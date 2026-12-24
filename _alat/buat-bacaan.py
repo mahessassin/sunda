@@ -154,6 +154,7 @@ ${jsonld}
       <li class="teks"><a href="../../#alat">Alih aksara</a></li>
       <li class="teks"><a href="../../belajar/">Belajar</a></li>
       <li class="teks"><a href="../" aria-current="true">Bacaan</a></li>
+      <li class="teks"><a href="../../lembar-kerja/">Lembar kerja</a></li>
       <li><a class="unduh" href="https://github.com/mahessassin/sunda-pasangan/releases/download/v1.102/SundaPasangan-1.102.zip">Unduh font</a></li>
     </ul>
   </nav>
@@ -272,6 +273,7 @@ ${jsonld}
       <li class="teks"><a href="../#alat">Alih aksara</a></li>
       <li class="teks"><a href="../belajar/">Belajar</a></li>
       <li class="teks"><a href="./" aria-current="page">Bacaan</a></li>
+      <li class="teks"><a href="../lembar-kerja/">Lembar kerja</a></li>
       <li><a class="unduh" href="https://github.com/mahessassin/sunda-pasangan/releases/download/v1.102/SundaPasangan-1.102.zip">Unduh font</a></li>
     </ul>
   </nav>

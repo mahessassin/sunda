@@ -38,6 +38,8 @@ T = [
     ('Kalau situs ini bermanfaat, dukung pembuatnya lewat <a href="https://saweria.co/terusin" target="_blank" rel="noopener">Saweria</a>.',
      'Upami situs ieu aya mangpaatna, rojong nu ngadamelna ngalangkungan <a href="https://saweria.co/terusin" target="_blank" rel="noopener">Saweria</a>.'),
     ('aria-label="Traktir kopi untuk pembuatnya di Saweria (tab baru)">', 'aria-label="Traktir kopi kanggo nu ngadamelna di Saweria (tab anyar)">'),
+    ('<li class="teks sela"><a href="lembar-kerja/">Lembar kerja</a></li>', '<li class="teks sela"><a href="../lembar-kerja/" hreflang="id">Lembar kerja</a></li>'),
+    ('<a href="lembar-kerja/">Lembar kerja</a>', '<a href="../lembar-kerja/" hreflang="id">Lembar kerja</a>'),
     # ---------- Kepala halaman ----------
     ('<html lang="id">', '<html lang="su">'),
     ('<title>Alih Aksara Sunda Online: Latin ke Aksara Sunda dan Sebaliknya</title>',

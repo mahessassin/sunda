@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembuat Lembar Kerja Aksara Sunda untuk SD: Gratis, Siap Cetak</title>
+<meta name="description" content="Buat lembar kerja aksara Sunda sendiri dari daftar kata: soal menulis aksara, membaca aksara, dan menjodohkan, lengkap dengan kunci jawaban. Siap cetak A4 atau simpan PDF. Gratis untuk guru dan orang tua.">
+<meta name="author" content="Mahesa Muhammad Elba">
+<link rel="canonical" href="https://aksara.terus.in/sunda/lembar-kerja/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#e3eade" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141e18" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="../ikon/favicon-32.png">
+<link rel="apple-touch-icon" href="../ikon/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aksara.terus.in">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://aksara.terus.in/sunda/lembar-kerja/">
+<meta property="og:title" content="Pembuat lembar kerja aksara Sunda">
+<meta property="og:description" content="Lembar kerja aksara Sunda dari daftar kata sendiri, lengkap dengan kunci jawaban. Siap cetak, gratis.">
+<meta property="og:image" content="https://aksara.terus.in/sunda/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/SundaPasanganVariable.woff2?v=1.102" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../belajar/belajar.css">
+<style>
+.kerja{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:start;max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media (max-width:900px){.kerja{grid-template-columns:1fr}}
+.atur{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:18px;position:sticky;top:16px}
+@media (max-width:900px){.atur{position:static}}
+.atur h2{font-size:24px;margin:0}
+.atur label,.atur .judul-atur{display:block;font:600 13px var(--sans);color:var(--ink);margin:0 0 6px}
+.atur small{display:block;color:var(--soft);font-size:12px;margin-top:4px}
+.atur input[type=text],.atur textarea{width:100%;box-sizing:border-box;font:500 15px var(--sans);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.atur textarea{min-height:150px;resize:vertical;line-height:1.5}
+.atur input:focus,.atur textarea:focus{outline:2px solid var(--aksen);outline-offset:1px}
+.chip-baris{display:flex;flex-wrap:wrap;gap:6px}
+.chip-baris button,.kecil-btn{font:500 13px var(--sans);min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip-baris button:hover,.kecil-btn:hover{border-color:var(--aksen)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.seg button{font:500 13px var(--sans);min-height:32px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--hover);color:var(--aksen)}
+.cek{display:flex;align-items:center;gap:8px;font:500 14px var(--sans);margin:4px 0;cursor:pointer}
+.cek input{width:18px;height:18px;accent-color:var(--aksen)}
+.tombol-baris{display:flex;flex-wrap:wrap;gap:8px}
+.status{font-size:13px;color:var(--soft);min-height:1.2em;margin:0}
+
+/* Kertas: selalu hitam di atas putih, ukuran A4 */
+.pratinjau{overflow:hidden;min-width:0}
+.kertas{background:#fff;color:#111;width:210mm;flex:none;box-sizing:border-box;padding:14mm 16mm;margin:0 auto 24px;box-shadow:0 4px 24px rgb(0 0 0/.12);border-radius:4px;font:15px/1.5 var(--sans)}
+.kertas .aks{color:#111}
+.kepala{position:relative;padding:0 92px;text-align:center;margin:0 0 12px;min-height:62px}
+.kepala .sekolah{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#444;margin:0 0 2px}
+.kertas h1{font:500 26px/1.2 var(--serif);text-align:center;margin:0;color:#111}
+.kepala .guru{font-size:12.5px;color:#444;margin:2px 0 0}
+.nilai{position:absolute;right:0;top:0;width:78px;height:62px;box-sizing:border-box;border:1.5px solid #444;border-radius:6px;font:600 10.5px var(--sans);text-align:center;padding-top:3px;color:#444}
+.identitas{display:flex;gap:18px;font-size:14px;margin:0 0 18px}
+.identitas span{flex:1;display:flex;gap:6px;white-space:nowrap}
+.identitas span::after{content:"";flex:1;border-bottom:1px solid #444;transform:translateY(-4px)}
+.identitas span.pendek{flex:.55}
+.kertas h2{font:600 15px var(--sans);margin:18px 0 10px;color:#111}
+.kertas ol{margin:0;padding:0;list-style:none;counter-reset:no}
+.kertas li{counter-increment:no;break-inside:avoid}
+.kertas li::before{content:counter(no) ".";font-weight:600;min-width:1.6em;display:inline-block}
+.soal-tulis{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.soal-tulis li{display:flex;align-items:flex-end;gap:8px}
+.soal-tulis .lat{font:italic 500 19px var(--serif);min-width:5.5em}
+.soal-tulis .kotak{flex:1;height:44px;border-bottom:1.5px solid #444}
+/* Garis bantu menulis aksara: garis atas, tengah putus-putus, garis dasar */
+.garis-bantu .kotak.aksara{border-top:1px solid #9a9a9a;background:repeating-linear-gradient(90deg,#9a9a9a 0 5px,transparent 5px 10px) center/100% 1px no-repeat}
+/* Menebalkan: aksara garis luar untuk ditebalkan pensil */
+.soal-tebal li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:64px}
+.soal-tebal .lat{font:italic 500 17px var(--serif);min-width:5.5em}
+.soal-tebal .jiplak{font-size:40px;line-height:1.5;color:transparent;-webkit-text-stroke:1.1px #8a8a8a;letter-spacing:.06em;white-space:nowrap}
+.soal-tebal .kotak{flex:1;height:52px;border-bottom:1.5px solid #444;min-width:200px}
+.soal-tebal .jiplak .garis{display:inline-block;width:0;height:.95em;vertical-align:-.12em;margin:0 .2em;overflow:hidden;color:transparent;-webkit-text-stroke:0;border-left:1.2px solid #8a8a8a}
+/* Angka Latin sejajar (font shorthand menimpa pengaturan angka) */
+.kertas .lat,.kertas .kunci-isi i,.kertas .kunci-isi li,.soal-pilih .opsi span{font-variant-numeric:lining-nums}
+@media print{.soal-tebal .jiplak{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Pilihan ganda */
+.soal-pilih{display:grid;grid-template-columns:1fr;gap:8px}
+.soal-pilih li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.soal-pilih .lat{font:italic 500 19px var(--serif);min-width:6em}
+.soal-pilih .opsi{display:flex;gap:22px;flex-wrap:wrap}
+.soal-pilih .opsi span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.soal-pilih .opsi .aks{font-size:28px;line-height:1.5;font-weight:400}
+/* Lengkapi aksara */
+.soal-lengkap{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.soal-lengkap li{display:flex;align-items:center;gap:10px}
+.soal-lengkap .lat{font:italic 500 17px var(--serif);min-width:5em}
+.soal-lengkap .aks{font-size:32px;line-height:1.6;white-space:nowrap}
+.rumpang{display:inline-block;width:1.25em;height:1.15em;vertical-align:-.22em;margin:0 .08em;border:1.5px dashed #555;border-radius:4px}
+/* Ukuran besar untuk kelas bawah */
+.kertas.besar .soal-tulis,.kertas.besar .soal-baca{grid-template-columns:1fr}
+.kertas.besar .soal-tulis .lat,.kertas.besar .jodoh .kanan .lat{font-size:23px}
+.kertas.besar .soal-tulis .kotak{height:64px}
+.kertas.besar .soal-baca .aks{font-size:40px}
+.kertas.besar .soal-baca .kotak{height:40px}
+.kertas.besar .jodoh .kiri .aks{font-size:36px}
+.kertas.besar .jodoh li{min-height:62px}
+.kertas.besar .soal-tebal .jiplak{font-size:54px}
+.kertas.besar .soal-lengkap{grid-template-columns:1fr}
+.kertas.besar .soal-lengkap .aks{font-size:42px}
+.kertas.besar .soal-pilih .opsi .aks{font-size:36px}
+.kertas.besar .soal-pilih .lat{font-size:23px}
+.kertas.besar .soal-tebal .kotak{height:70px}
+.soal-baca{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.soal-baca li{display:flex;align-items:flex-end;gap:8px}
+.soal-baca .aks{font-size:30px;line-height:1.5;min-width:3.6em}
+.soal-baca .kotak{flex:1;height:30px;border-bottom:1.5px solid #444}
+.jodoh{display:grid;grid-template-columns:1fr 1fr;gap:0 110px}
+.jodoh li{display:flex;align-items:center;gap:8px;min-height:50px}
+.jodoh .kiri .aks{font-size:28px;line-height:1.4;flex:1}
+.jodoh .kiri li::after,.jodoh .kanan li::before{content:"";width:9px;height:9px;border-radius:50%;background:#111;flex:none}
+.jodoh .kanan{counter-reset:huruf}
+.jodoh .kanan li{counter-increment:huruf}
+.jodoh .kanan li::after{content:counter(huruf,lower-alpha) ".";font-weight:600;order:-1;min-width:1.4em}
+.jodoh .kanan li::before{order:-2;min-width:0;margin-right:6px}
+.jodoh .kanan .lat{font:italic 500 19px var(--serif)}
+.kunci{break-before:page;margin-top:28px;padding-top:18px;border-top:2px dashed #bbb}
+.kunci h1{font-size:22px}
+.kunci-isi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 18px;font-size:14px}
+.kunci-isi li{display:flex;align-items:baseline;gap:6px}
+.kunci-isi .aks{font-size:22px}
+.kunci-isi i{font-family:var(--serif);font-size:17px}
+.kaki-kertas{margin-top:22px;font-size:10.5px;color:#777;text-align:center}
+
+@media print{
+  @page{size:A4;margin:14mm 16mm}
+  body{background:#fff}
+  header,footer,.atur,.jejak,nav,a.traktir,.tanpa-cetak{display:none!important}
+  main,.kerja,.pratinjau{display:block;padding:0;margin:0;max-width:none;overflow:visible}
+  .kertas{box-shadow:none;border-radius:0;margin:0;width:auto;max-width:none;padding:0;zoom:1!important}
+  .kunci{border-top:0;margin-top:0}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://aksara.terus.in/sunda/lembar-kerja/#alat",
+   "name": "Pembuat lembar kerja aksara Sunda",
+   "description": "Membuat lembar kerja aksara Sunda dari daftar kata: menulis aksara, membaca aksara, dan menjodohkan, lengkap dengan kunci jawaban. Siap cetak A4.",
+   "url": "https://aksara.terus.in/sunda/lembar-kerja/",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web",
+   "inLanguage": ["id", "su"],
+   "isAccessibleForFree": true,
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+   "audience": { "@type": "EducationalAudience", "educationalRole": "teacher" },
+   "author": { "@type": "Person", "@id": "https://aksara.terus.in/#mahesa", "name": "Mahesa Muhammad Elba" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Alih aksara Sunda", "item": "https://aksara.terus.in/sunda/" },
+    { "@type": "ListItem", "position": 2, "name": "Lembar kerja" }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header><div class="wrap">
+  <nav class="atas" aria-label="Utama">
+    <a class="merek" href="../"><span class="aks" aria-hidden="true">ᮃ</span>Alih aksara Sunda</a>
+    <ul>
+      <li class="teks"><a href="../#alat">Alih aksara</a></li>
+      <li class="teks"><a href="../belajar/">Belajar</a></li>
+      <li class="teks"><a href="../bacaan/">Bacaan</a></li>
+      <li class="teks"><a href="./" aria-current="page">Lembar kerja</a></li>
+      <li><a class="unduh" href="https://github.com/mahessassin/sunda-pasangan/releases/download/v1.102/SundaPasangan-1.102.zip">Unduh font</a></li>
+    </ul>
+  </nav>
+  <p class="kicker"><span class="aks" aria-hidden="true" data-aks="guru"></span> Untuk guru dan orang tua</p>
+  <h1>Lembar kerja <i>aksara Sunda</i></h1>
+  <p class="lead">Ketik daftar kata, pilih jenis soal, lalu cetak. Kunci jawabannya dibuat otomatis. Gratis, dan kata-katanya tidak dikirim ke mana pun.</p>
+</div></header>
+
+<main>
+<div class="kerja">
+  <form class="atur" id="atur" onsubmit="return false" aria-label="Pengaturan lembar kerja">
+    <div>
+      <span class="judul-atur">Contoh tema</span>
+      <div class="chip-baris" id="tema">
+        <button type="button" data-kata="ucing&#10;hayam&#10;lauk&#10;domba&#10;kuda&#10;embé">Sato</button>
+        <button type="button" data-kata="panon&#10;irung&#10;ceuli&#10;sungut&#10;leungeun&#10;suku">Awak</button>
+        <button type="button" data-kata="imah&#10;panto&#10;jandéla&#10;korsi&#10;méja&#10;kasur">Imah</button>
+        <button type="button" data-kata="buku&#10;pensil&#10;guru&#10;kelas&#10;tas&#10;sapatu">Sakola</button>
+        <button type="button" data-kata="bapa&#10;indung&#10;aki&#10;nini&#10;lanceuk&#10;adi">Kulawarga</button>
+        <button type="button" data-kata="sangu&#10;endog&#10;tempe&#10;tahu&#10;roti&#10;kurupuk">Kadaharan</button>
+        <button type="button" data-kata="cau&#10;jeruk&#10;manggu&#10;sawo&#10;nanas&#10;kalapa">Bubuahan</button>
+        <button type="button" data-kata="beureum&#10;konéng&#10;héjo&#10;bodas&#10;hideung&#10;bulao">Warna</button>
+        <button type="button" data-kata="Senén&#10;Salasa&#10;Rebo&#10;Kemis&#10;Jumaah&#10;Saptu&#10;Minggu">Ngaran poé</button>
+        <button type="button" data-kata="7&#10;12&#10;17&#10;25&#10;100&#10;2026">Wilangan</button>
+      </div>
+    </div>
+    <div>
+      <label for="kata">Daftar kata</label>
+      <textarea id="kata" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <small>Satu kata per baris, paling banyak 20. Ketik è untuk é, atau pakai tombol di bawah.</small>
+      <div class="tombol-baris" style="margin-top:6px"><button type="button" class="kecil-btn" id="sisip-e">Sisipkan é</button></div>
+    </div>
+    <div>
+      <label for="judul">Judul lembar</label>
+      <input type="text" id="judul" maxlength="60">
+    </div>
+    <div>
+      <label for="sekolah">Nama sekolah <span style="font-weight:400;color:var(--soft)">(opsional)</span></label>
+      <input type="text" id="sekolah" maxlength="60" placeholder="SD Negeri …">
+    </div>
+    <div>
+      <label for="guru">Nama guru <span style="font-weight:400;color:var(--soft)">(opsional)</span></label>
+      <input type="text" id="guru" maxlength="60">
+    </div>
+    <div>
+      <span class="judul-atur">Bahasa perintah</span>
+      <div class="seg" role="group" aria-label="Bahasa perintah">
+        <button type="button" data-basa="su" aria-pressed="true">Basa Sunda</button>
+        <button type="button" data-basa="id" aria-pressed="false">Bahasa Indonesia</button>
+      </div>
+    </div>
+    <div>
+      <span class="judul-atur">Jenis soal</span>
+      <label class="cek"><input type="checkbox" id="j-t"> Menebalkan aksara</label>
+      <label class="cek"><input type="checkbox" id="j-a" checked> Menulis aksara</label>
+      <label class="cek"><input type="checkbox" id="j-p"> Pilihan ganda</label>
+      <label class="cek"><input type="checkbox" id="j-l"> Lengkapi aksara</label>
+      <label class="cek"><input type="checkbox" id="j-b" checked> Membaca aksara</label>
+      <label class="cek"><input type="checkbox" id="j-c" checked> Menjodohkan (maks. 8 kata)</label>
+      <label class="cek"><input type="checkbox" id="j-k" checked> Kunci jawaban di halaman terpisah</label>
+    </div>
+    <div>
+      <span class="judul-atur">Tampilan</span>
+      <div class="seg" role="group" aria-label="Ukuran">
+        <button type="button" data-ukuran="sedang" aria-pressed="true">Sedang</button>
+        <button type="button" data-ukuran="besar" aria-pressed="false">Besar (kelas bawah)</button>
+      </div>
+      <label class="cek" style="margin-top:8px"><input type="checkbox" id="garis"> Garis bantu untuk menulis aksara</label>
+    </div>
+    <div>
+      <span class="judul-atur">Konsonan mati di tengah kata</span>
+      <div class="seg" role="group" aria-label="Konsonan mati">
+        <button type="button" data-mati="pamaeh" aria-pressed="true">Pamaéh (baku)</button>
+        <button type="button" data-mati="pasangan" aria-pressed="false">Pasangan</button>
+      </div>
+    </div>
+    <div class="tombol-baris">
+      <button type="button" class="utama" id="cetak">Cetak / simpan PDF</button>
+      <button type="button" class="biasa" id="acak">Acak ulang</button>
+      <button type="button" class="biasa" id="salin">Salin tautan</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </form>
+
+  <div class="pratinjau" aria-label="Pratinjau lembar kerja">
+    <div class="kertas" id="kertas"></div>
+    <p class="cat tanpa-cetak" style="text-align:center">Untuk PDF: klik <b>Cetak / simpan PDF</b>, lalu pilih <b>Simpan sebagai PDF</b> sebagai printer. Matikan pilihan "header dan footer" agar alamat situs tidak ikut tercetak di pinggir kertas.</p>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap sempit">
+  <span class="aks" lang="su-Sund">ᮠᮒᮥᮁ ᮔᮥᮠᮥᮔ᮪</span>
+  Bagian dari <a href="../">Alih aksara Sunda</a>, dibuat oleh <a href="https://github.com/mahessassin">Mahesa Muhammad Elba</a>. Aksara ditampilkan dengan font <a href="https://github.com/mahessassin/sunda-pasangan">Sunda Pasangan</a>. Lembar kerja yang dibuat di sini bebas dicetak dan dibagikan untuk keperluan belajar.
+</div></footer>
+
+<script src="../transliterasi.js"></script>
+<script src="../belajar/belajar.js"></script>
+<script>
+{
+  const { alihAksara } = window.AksaraSunda;
+  const garis = window.latihan_garis || (s => s);
+  const $ = id => document.getElementById(id);
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const TEKS = {
+    su: { judul: 'Latihan Aksara Sunda', nama: 'Ngaran', kelas: 'Kelas', tanggal: 'Tanggal', nilai: 'Peunteun', guru: 'Guru', t: 'Kandelan aksarana, tuluy tuliskeun deui!', p: 'Pilih aksara anu bener, tuluy buleudan hurupna!', l: 'Lengkepan aksara anu kosong!',
+          a: 'Tuliskeun ku aksara Sunda!', b: 'Tuliskeun ku aksara Latin!', c: 'Hubungkeun aksara Sunda jeung tulisan Latinna ku garis!', kunci: 'Konci jawaban' },
+    id: { judul: 'Latihan Aksara Sunda', nama: 'Nama', kelas: 'Kelas', tanggal: 'Tanggal', nilai: 'Nilai', guru: 'Guru', t: 'Tebalkan aksaranya, lalu tulis sekali lagi!', p: 'Pilih aksara yang benar, lalu lingkari hurufnya!', l: 'Lengkapi aksara yang kosong!',
+          a: 'Tulislah dengan aksara Sunda!', b: 'Tulislah dengan huruf Latin!', c: 'Hubungkan aksara Sunda dengan tulisan Latinnya menggunakan garis!', kunci: 'Kunci jawaban' }
+  };
+
+  // Keadaan, juga disimpan di alamat agar lembar bisa dibagikan
+  const q = new URLSearchParams(location.search);
+  const st = {
+    kata: (q.get('kata') || 'ucing,hayam,lauk,domba,kuda,embé').split(',').map(s => s.trim()).filter(Boolean),
+    judul: q.get('judul') || '',
+    basa: q.get('basa') === 'id' ? 'id' : 'su',
+    jenis: q.get('jenis') ?? 'abck',
+    mati: q.get('mati') === 'pasangan' ? 'pasangan' : 'pamaeh',
+    sekolah: q.get('sekolah') || '', guru: q.get('guru') || '',
+    ukuran: q.get('ukuran') === 'besar' ? 'besar' : 'sedang', garis: q.get('garis') === '1',
+    acak: +q.get('acak') || Math.floor(Math.random() * 1e6)
+  };
+
+  // Acak yang bisa diulang (biji di alamat): urutan soal sama setiap kali tautan dibuka
+  const rng = biji => () => { biji |= 0; biji = biji + 0x6D2B79F5 | 0; let t = Math.imul(biji ^ biji >>> 15, 1 | biji); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const kocok = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const isiForm = () => {
+    $('kata').value = st.kata.join('\n');
+    $('judul').value = st.judul;
+    $('sekolah').value = st.sekolah; $('guru').value = st.guru; $('garis').checked = st.garis;
+    $('j-t').checked = st.jenis.includes('t'); $('j-p').checked = st.jenis.includes('p'); $('j-l').checked = st.jenis.includes('l');
+    document.querySelectorAll('[data-ukuran]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ukuran === st.ukuran));
+    $('j-a').checked = st.jenis.includes('a'); $('j-b').checked = st.jenis.includes('b');
+    $('j-c').checked = st.jenis.includes('c'); $('j-k').checked = st.jenis.includes('k');
+    document.querySelectorAll('[data-basa]').forEach(b => b.setAttribute('aria-pressed', b.dataset.basa === st.basa));
+    document.querySelectorAll('[data-mati]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mati === st.mati));
+  };
+
+  const bacaForm = () => {
+    st.kata = $('kata').value.replace(/è/g, 'é').split(/[\n,]/).map(s => s.trim()).filter(Boolean).slice(0, 20);
+    st.judul = $('judul').value.trim();
+    st.jenis = ['t', 'a', 'p', 'l', 'b', 'c', 'k'].filter(k => $('j-' + k).checked).join('');
+    st.sekolah = $('sekolah').value.trim(); st.guru = $('guru').value.trim(); st.garis = $('garis').checked;
+  };
+
+  const simpanAlamat = () => {
+    const p = new URLSearchParams({ kata: st.kata.join(','), basa: st.basa, jenis: st.jenis, mati: st.mati, acak: st.acak });
+    if (st.judul) p.set('judul', st.judul);
+    if (st.sekolah) p.set('sekolah', st.sekolah);
+    if (st.guru) p.set('guru', st.guru);
+    if (st.ukuran === 'besar') p.set('ukuran', 'besar');
+    if (st.garis) p.set('garis', '1');
+    history.replaceState(null, '', '?' + p);
+  };
+
+  // Pengecoh pilihan ganda: ganti satu vokal, satu konsonan, atau satu angka; aksaranya harus berbeda
+  const VOKAL = ['a', 'i', 'u', 'é', 'o', 'e', 'eu'], KONS = 'bcdgjkmnpstw'.split('');
+  const gugusNg = w => (w.toLowerCase().match(/ng|ny/g) || []).join();
+  const ubah = (w, r) => {
+    const angka = [...w.matchAll(/\d/g)];
+    if (angka.length) { const g = angka[Math.floor(r() * angka.length)]; return w.slice(0, g.index) + ((+g[0] + 1 + Math.floor(r() * 9)) % 10) + w.slice(g.index + 1); }
+    if (r() < .55) {
+      const v = [...w.matchAll(/eu|[aiuéoe]/gi)]; if (!v.length) return w;
+      const g = v[Math.floor(r() * v.length)], baru = VOKAL.filter(x => x !== g[0].toLowerCase());
+      return w.slice(0, g.index) + baru[Math.floor(r() * baru.length)] + w.slice(g.index + g[0].length);
+    }
+    const k = [...w.matchAll(/[bcdgjkmnpstw]/gi)]; if (!k.length) return w;
+    const g = k[Math.floor(r() * k.length)], baru = KONS.filter(x => x !== g[0].toLowerCase());
+    return w.slice(0, g.index) + baru[Math.floor(r() * baru.length)] + w.slice(g.index + 1);
+  };
+  const pengecoh = (w, r, f) => {
+    const ada = new Set([f(w)]), hasil = [];
+    for (let i = 0; hasil.length < 2 && i < 80; i++) { const x = ubah(w, r); if (gugusNg(x) === gugusNg(w) && !ada.has(f(x))) { ada.add(f(x)); hasil.push(f(x)); } }
+    return hasil;
+  };
+  // Gugus aksara: aksara dasar beserta rarangkén dan pasangannya (sama dengan halaman belajar)
+  const GUGUS = /[\u1B83-\u1BA0\u1BAE\u1BAF\u1BB0-\u1BB9\u1BBA-\u1BBF](?:\u1BAB[\u1B83-\u1BA0]|[\u1B80-\u1B82\u1BA1-\u1BAA\u1BAC\u1BAD])*|[\s\S]/g;
+  const DASAR = /^[\u1B83-\u1BA0\u1BAE\u1BAF\u1BB0-\u1BB9\u1BBA-\u1BBF]/;
+
+  const gambar = () => {
+    const T = TEKS[st.basa], pas = st.mati === 'pasangan';
+    const aks = w => `<span class="aks" lang="su-Sund">${garis(alihAksara(w, { pasangan: pas }))}</span>`;
+    const r = rng(st.acak);
+    const kata = st.kata;
+    $('kertas').className = 'kertas' + (st.ukuran === 'besar' ? ' besar' : '') + (st.garis ? ' garis-bantu' : '');
+    let h = `<div class="kepala">${st.sekolah ? `<p class="sekolah">${e(st.sekolah)}</p>` : ''}<h1>${e(st.judul || T.judul)}</h1>${st.guru ? `<p class="guru">${T.guru}: ${e(st.guru)}</p>` : ''}<div class="nilai">${T.nilai}</div></div>
+      <p class="identitas"><span>${T.nama}:</span><span class="pendek">${T.kelas}:</span><span class="pendek">${T.tanggal}:</span></p>`;
+    if (!kata.length) { $('kertas').innerHTML = h + '<p style="color:#777">Ketik minimal satu kata di daftar kata.</p>'; return; }
+    const huruf = 'ABCDEF'.split(''); let n = 0, kunci = '';
+    if (st.jenis.includes('t')) {
+      const k = kocok(kata, r), j = w => `<span class="jiplak" aria-hidden="true">${garis(alihAksara(w, { pasangan: pas }))}</span>`;
+      h += `<h2>${huruf[n++]}. ${T.t}</h2><ol class="soal-tebal">${k.map(w => `<li><span class="lat">${e(w)}</span>${j(w)}${j(w)}<span class="kotak aksara"></span></li>`).join('')}</ol>`;
+    }
+    if (st.jenis.includes('a')) {
+      const k = kocok(kata, r);
+      h += `<h2>${huruf[n]}. ${T.a}</h2><ol class="soal-tulis">${k.map(w => `<li><span class="lat">${e(w)}</span><span class="kotak aksara"></span></li>`).join('')}</ol>`;
+      kunci += `<h2>${huruf[n++]}.</h2><ol class="kunci-isi">${k.map(w => `<li>${aks(w)}</li>`).join('')}</ol>`;
+    }
+    if (st.jenis.includes('p')) {
+      const f = w => alihAksara(w, { pasangan: pas });
+      const k = kocok(kata, r).map(w => { const opsi = kocok([f(w), ...pengecoh(w, r, f)], r); return { w, opsi, jawab: opsi.indexOf(f(w)) }; });
+      h += `<h2>${huruf[n]}. ${T.p}</h2><ol class="soal-pilih">${k.map(({ w, opsi }) => `<li><span class="lat">${e(w)}</span><span class="opsi">${opsi.map((o, i) => `<span>${'abc'[i]}. <span class="aks" lang="su-Sund">${garis(o)}</span></span>`).join('')}</span></li>`).join('')}</ol>`;
+      kunci += `<h2>${huruf[n++]}.</h2><ol class="kunci-isi">${k.map(x => `<li>${'abc'[x.jawab]}</li>`).join('')}</ol>`;
+    }
+    if (st.jenis.includes('l')) {
+      const k = kocok(kata, r).map(w => {
+        const g = alihAksara(w, { pasangan: pas }).match(GUGUS) || [];
+        const calon = g.map((x, i) => DASAR.test(x) ? i : -1).filter(i => i >= 0);
+        if (calon.length < 2) return null;
+        const i = calon[Math.floor(r() * calon.length)];
+        return { w, g, i };
+      }).filter(Boolean);
+      if (k.length) {
+        h += `<h2>${huruf[n]}. ${T.l}</h2><ol class="soal-lengkap">${k.map(({ w, g, i }) => `<li><span class="lat">${e(w)}</span><span class="aks" lang="su-Sund">${g.map((x, j) => j === i ? '<span class="rumpang"></span>' : garis(x)).join('')}</span></li>`).join('')}</ol>`;
+        kunci += `<h2>${huruf[n++]}.</h2><ol class="kunci-isi">${k.map(({ g, i }) => `<li><span class="aks" lang="su-Sund">${garis(g[i])}</span></li>`).join('')}</ol>`;
+      }
+    }
+    if (st.jenis.includes('b')) {
+      const k = kocok(kata, r);
+      h += `<h2>${huruf[n]}. ${T.b}</h2><ol class="soal-baca">${k.map(w => `<li>${aks(w)}<span class="kotak"></span></li>`).join('')}</ol>`;
+      kunci += `<h2>${huruf[n++]}.</h2><ol class="kunci-isi">${k.map(w => `<li><i>${e(w)}</i></li>`).join('')}</ol>`;
+    }
+    if (st.jenis.includes('c')) {
+      const kiri = kocok(kata, r).slice(0, 8), kanan = kocok(kiri, r);
+      h += `<h2>${huruf[n]}. ${T.c}</h2><div class="jodoh"><ol class="kiri">${kiri.map(w => `<li>${aks(w)}</li>`).join('')}</ol><ol class="kanan">${kanan.map(w => `<li><span class="lat">${e(w)}</span></li>`).join('')}</ol></div>`;
+      kunci += `<h2>${huruf[n++]}.</h2><ol class="kunci-isi">${kiri.map(w => `<li>${String.fromCharCode(97 + kanan.indexOf(w))}</li>`).join('')}</ol>`;
+    }
+    if (!n) h += '<p style="color:#777">Pilih minimal satu jenis soal.</p>';
+    h += `<p class="kaki-kertas">Dibuat di aksara.terus.in/sunda/lembar-kerja</p>`;
+    if (n && st.jenis.includes('k')) h += `<div class="kunci"><h1>${T.kunci}</h1>${kunci}</div>`;
+    $('kertas').innerHTML = h;
+  };
+
+  const perbarui = () => { bacaForm(); simpanAlamat(); gambar(); };
+  // Di layar sempit kertas A4 diperkecil utuh (seperti pratinjau PDF), bukan dilipat ulang
+  const pas = () => { const k = $('kertas'); k.style.zoom = ''; const w = k.parentElement.clientWidth, kw = k.offsetWidth; k.style.zoom = w < kw ? (w / kw).toFixed(3) : ''; };
+  addEventListener('resize', pas); requestAnimationFrame(pas);
+
+  // Peristiwa
+  isiForm(); gambar(); simpanAlamat();
+  $('atur').addEventListener('input', e2 => {
+    if (e2.target.id === 'kata' && e2.target.value.includes('è')) {
+      const a = e2.target.selectionStart; e2.target.value = e2.target.value.replace(/è/g, 'é'); e2.target.setSelectionRange(a, a);
+    }
+    perbarui();
+  });
+  $('tema').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; $('kata').value = b.dataset.kata; perbarui(); });
+  document.querySelectorAll('[data-basa]').forEach(b => b.addEventListener('click', () => { st.basa = b.dataset.basa; isiForm(); perbarui(); }));
+  document.querySelectorAll('[data-mati]').forEach(b => b.addEventListener('click', () => { st.mati = b.dataset.mati; isiForm(); perbarui(); }));
+  document.querySelectorAll('[data-ukuran]').forEach(b => b.addEventListener('click', () => { st.ukuran = b.dataset.ukuran; isiForm(); perbarui(); }));
+  $('sisip-e').addEventListener('mousedown', ev => ev.preventDefault());
+  $('sisip-e').addEventListener('click', () => { const t = $('kata'); t.setRangeText('é', t.selectionStart, t.selectionEnd, 'end'); t.focus(); perbarui(); });
+  $('acak').addEventListener('click', () => { st.acak = Math.floor(Math.random() * 1e6); simpanAlamat(); gambar(); });
+  $('cetak').addEventListener('click', () => { window.lacak?.('lembar_kerja_cetak', { jumlah_kata: st.kata.length, jenis: st.jenis }); print(); });
+  $('salin').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('status').textContent = 'Tautan disalin. Lembar yang sama akan terbuka di perangkat lain.'; }
+    catch { $('status').textContent = 'Tidak bisa menyalin otomatis. Salin alamat dari bilah alamat peramban.'; }
+  });
+}
+</script>
+</body>
+</html>
