@@ -29,8 +29,8 @@ T = [
     ('. Di alat ini, ketik é dengan tombol <b>Sisipkan é</b>, atau ketik è yang otomatis menjadi é.',
      '. Dina alat ieu, ketik é ku tombol <b>Selapkeun é</b>, atawa ketik è anu otomatis jadi é.'),
     # Tautan ke pelajaran (halaman belajar hanya berbahasa Indonesia)
-    ('Klik huruf untuk menambahkannya ke kotak Latin. Baru mulai? Ikuti <a href="belajar/">7 pelajaran gratis belajar aksara Sunda</a>.',
-     'Klik hurup pikeun nambahkeun kana kotak Latin. Anyar mimiti? Turutan <a href="../belajar/" hreflang="id">7 palajaran gratis diajar aksara Sunda</a> (basa Indonésia).'),
+    ('Klik huruf untuk menambahkannya ke kotak Latin. Baru mulai? Ikuti <a href="belajar/">7 pelajaran gratis belajar aksara Sunda</a>. Untuk anak-anak: <a href="namaku/">tulis namamu dalam aksara Sunda</a>, lalu cetak jadi kartu nama, label buku, atau stiker.',
+     'Klik hurup pikeun nambahkeun kana kotak Latin. Anyar mimiti? Turutan <a href="../belajar/" hreflang="id">7 palajaran gratis diajar aksara Sunda</a> (basa Indonésia). Kanggo barudak: <a href="../namaku/" hreflang="id">tulis ngaran manéh ku aksara Sunda</a>, tuluy citak jadi kartu ngaran, labél buku, atawa stiker.'),
     ('<li class="teks"><a href="belajar/">Belajar</a></li>', '<li class="teks"><a href="../belajar/" hreflang="id">Diajar</a></li>'),
     ('<a href="belajar/">Belajar</a>', '<a href="../belajar/" hreflang="id">Diajar</a>'),
     ('<li class="teks"><a href="bacaan/">Bacaan</a></li>', '<li class="teks"><a href="../bacaan/" hreflang="id">Bacaan</a></li>'),
@@ -40,6 +40,7 @@ T = [
     ('aria-label="Traktir kopi untuk pembuatnya di Saweria (tab baru)">', 'aria-label="Traktir kopi kanggo nu ngadamelna di Saweria (tab anyar)">'),
     ('<li class="teks sela"><a href="lembar-kerja/">Lembar kerja</a></li>', '<li class="teks sela"><a href="../lembar-kerja/" hreflang="id">Lembar kerja</a></li>'),
     ('<a href="lembar-kerja/">Lembar kerja</a>', '<a href="../lembar-kerja/" hreflang="id">Lembar kerja</a>'),
+    ('<li class="teks sela"><a href="namaku/">Namaku</a></li>', '<li class="teks sela"><a href="../namaku/" hreflang="id">Ngaran abdi</a></li>'),
     ('<a href="namaku/">Namaku</a>', '<a href="../namaku/" hreflang="id">Ngaran abdi</a>'),
     # ---------- Kepala halaman ----------
     ('<html lang="id">', '<html lang="su">'),
