@@ -87,6 +87,18 @@
   };
   window.latihan.acak = acak;
 
+  // Tombol Saweria melayang: muncul setelah halaman digulir
+  {
+    const t = document.createElement('a');
+    t.className = 'traktir'; t.href = 'https://saweria.co/terusin'; t.target = '_blank'; t.rel = 'noopener';
+    t.setAttribute('aria-label', 'Traktir kopi untuk pembuatnya di Saweria (tab baru)');
+    t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span>Traktir kopi</span>';
+    document.body.append(t);
+    const cek = () => t.classList.toggle('tampil', scrollY > 320 && !document.body.classList.contains('ada-izin'));
+    addEventListener('scroll', cek, { passive: true }); cek();
+    t.addEventListener('click', () => window.lacak?.('saweria_klik', { tempat: 'melayang', halaman: location.pathname }));
+  }
+
   // ---------- Analytics: hanya kalau pengunjung sudah mengizinkan di halaman alih aksara ----------
   const izin = (document.cookie.match(/(?:^|; )izin-analitik=(ya|tidak)/) || [])[1] || (() => { try { return localStorage.getItem('izin-analitik'); } catch (e) { return null; } })();
   if (izin === 'ya' && /^https:$/.test(location.protocol) && /terus\.in$/.test(location.hostname)) {
