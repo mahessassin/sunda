@@ -33,6 +33,8 @@ T = [
      'Klik hurup pikeun nambahkeun kana kotak Latin. Anyar mimiti? Turutan <a href="../belajar/" hreflang="id">7 palajaran gratis diajar aksara Sunda</a> (basa Indonésia).'),
     ('<li class="teks"><a href="belajar/">Belajar</a></li>', '<li class="teks"><a href="../belajar/" hreflang="id">Diajar</a></li>'),
     ('<a href="belajar/">Belajar</a>', '<a href="../belajar/" hreflang="id">Diajar</a>'),
+    ('<li class="teks"><a href="bacaan/">Bacaan</a></li>', '<li class="teks"><a href="../bacaan/" hreflang="id">Bacaan</a></li>'),
+    ('<a href="bacaan/">Bacaan</a>', '<a href="../bacaan/" hreflang="id">Bacaan</a>'),
     # ---------- Kepala halaman ----------
     ('<html lang="id">', '<html lang="su">'),
     ('<title>Alih Aksara Sunda Online: Latin ke Aksara Sunda dan Sebaliknya</title>',
