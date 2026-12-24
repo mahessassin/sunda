@@ -226,6 +226,10 @@ button.utama:hover{filter:brightness(1.08)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .seg button{border:0;min-height:36px;padding:0 14px}
 .seg button[aria-pressed=true]{background:var(--hover);color:var(--aksen);font-weight:600}
+.lbl-hasil{align-items:center;flex-wrap:wrap}
+@media (min-width:641px){.lbl-hasil{margin:-11px 0 3px}}
+.lbl .seg{padding:2px;letter-spacing:0}
+.lbl .seg button{min-height:32px;padding:0 12px;font-size:13px}
 .contoh{gap:8px}
 .contoh::before{content:'Contoh';width:100%;font-size:13px;letter-spacing:.04em;color:var(--soft)}
 .contoh button{background:var(--hover);border:1px solid var(--line);padding:0 16px;min-height:40px;color:var(--ink);font-family:var(--serif);font-size:18px;box-shadow:0 1px 2px #24372d14}
@@ -452,10 +456,7 @@ select:focus-visible{outline:2px solid var(--aksen);outline-offset:3px}
   nav.atas li.basa{display:none}
   .bagian a.ganti-basa{border-color:var(--aksen);color:var(--aksen)}
   .bagian a{flex:none;font:500 13px var(--sans);color:var(--ink);text-decoration:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(4px)}
-  .kartu>.kolom:nth-child(3)>.lbl{align-items:center}
-  .kartu>.kolom:nth-child(3)>.lbl>.aks{display:none}
-  .lbl .seg{padding:2px;letter-spacing:0}
-  .lbl .seg button{min-height:32px;padding:0 11px;font-size:13px}
+  .lbl-hasil .aks{display:none}
   a.melayang{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}
   a.melayang .mel-teks{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   a.melayang svg{width:22px;height:22px;margin:0}
@@ -575,6 +576,8 @@ button.otomatis[aria-pressed=true]::before{background:var(--aksen)}
 .gaya button{padding:0 8px;font-size:14px}
 .gaya button[aria-pressed=true],#g-daftar button[aria-pressed=true]{border-color:var(--aksen);color:var(--aksen);background:var(--hover)}
 #g-daftar button{min-height:36px;font-size:13px;padding:0 12px}
+.g-tampil{display:flex;flex-wrap:wrap;gap:10px}
+.seg[hidden]{display:none}
 .cek{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
 .cek input{width:20px;height:20px;accent-color:var(--aksen)}
 .unggah{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--aksen);color:var(--aksen-ink);font:600 14px var(--sans);cursor:pointer}
@@ -755,16 +758,16 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
       <p class="cat hanya-maju">e = pepet, é = taling (ketik è juga bisa), eu = paneuleung. Tanda petik memisahkan suku kata: <b>pir'la</b> tidak jadi panyiku, <b>ma'af</b> jadi <span class="aks">ᮙᮃᮖ᮪</span>.</p>
     </div>
     <div class="kolom">
-      <span class="lbl"><span id="lbl-kanan">Aksara Sunda</span> <span class="aks hanya-maju" aria-hidden="true">ᮃᮊ᮫ᮞᮛ ᮞᮥᮔ᮫ᮓ</span></span>
+      <div class="lbl lbl-hasil"><span><span id="lbl-kanan">Aksara Sunda</span> <span class="aks hanya-maju" aria-hidden="true">ᮃᮊ᮫ᮞᮛ ᮞᮥᮔ᮫ᮓ</span></span>
+        <div class="seg hanya-maju" role="group" aria-label="Cara menulis gugus konsonan">
+          <button type="button" id="m-pas" aria-pressed="true">Pasangan</button>
+          <button type="button" id="m-mati" aria-pressed="false">Pamaéh</button>
+        </div></div>
       <div id="hasil" class="aks" lang="su-Sund" aria-live="polite"></div>
       <p class="urai hanya-maju" id="urai">Sorot atau sentuh suku kata untuk melihat cara membacanya.</p>
       <div class="row">
         <button type="button" class="utama" id="salin">Salin aksara</button>
         <button type="button" id="ke-gambar">Buat gambar</button>
-        <div class="seg hanya-maju" role="group" aria-label="Cara menulis gugus konsonan">
-          <button type="button" id="m-pas" aria-pressed="true">Pasangan</button>
-          <button type="button" id="m-mati" aria-pressed="false">Pamaéh</button>
-        </div>
         <span id="status" role="status"></span>
       </div>
       <div class="saran">
@@ -857,12 +860,17 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
           <textarea id="g-src" rows="2" spellcheck="false" aria-describedby="g-format-cat"></textarea>
           <p class="g-format-cat" id="g-format-cat">Pilih kata lalu tekan <b>B</b> (tebal) atau <i>I</i> (miring). Di kotak ini tampil sebagai <code>*tebal*</code> dan <code>_miring_</code>.</p>
         </div>
+        <div class="g-tampil">
         <div class="seg" role="group" aria-label="Tampilkan" id="g-jenis">
           <button type="button" data-jenis="aksara">Aksara</button>
           <button type="button" data-jenis="dua">Aksara + Latin</button>
           <button type="button" data-jenis="latin">Latin</button>
         </div>
-        <label class="cek" id="g-pasangan-baris"><input type="checkbox" id="g-pasangan" data-f="pasangan" checked> Pakai pasangan</label>
+        <div class="seg" role="group" aria-label="Cara menulis gugus konsonan" id="g-pasangan-baris">
+          <button type="button" data-pasangan="true">Pasangan</button>
+          <button type="button" data-pasangan="false">Pamaéh</button>
+        </div>
+        </div>
       </fieldset>
 
       <fieldset id="g-fs-gaya">
@@ -1155,13 +1163,6 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
   });
   const URAI_AWAL = matchMedia('(pointer: coarse)').matches ? 'Sentuh aksara untuk melihat bacaannya.' : 'Sorot atau sentuh suku kata untuk melihat cara membacanya.';
   $('urai').textContent = URAI_AWAL;
-  // Layar kecil: Pasangan/Pamaéh pindah ke baris label hasil agar tombol Salin dan Buat gambar muat sebaris
-  {
-    const mq = matchMedia('(max-width:640px)'), seg = document.querySelector('.seg[aria-label="Cara menulis gugus konsonan"]');
-    const asal = seg.parentNode, sesudah = seg.nextSibling, label = $('lbl-kanan').parentNode;
-    const pindah = () => { if (mq.matches) label.append(seg); else asal.insertBefore(seg, sesudah); };
-    mq.addEventListener('change', pindah); pindah();
-  }
   const tulis = () => {
     if (arah === 'balik') { hasil.textContent = balik(latin.value); return; }
     // Setiap suku kata jadi <span> agar bisa diuraikan saat disorot
@@ -1955,7 +1956,7 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
     $('g-daftar').innerHTML = st.lapis.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === st.pilih}">Teks ${i + 1}</button>`).join('');
     $('g-src').value = L.src;
     tekan($('g-jenis'), 'jenis', L.jenis); tekan($('g-rata'), 'rata', L.rata); tekan($('g-gaya'), 'gaya', L.gaya);
-    $('g-pasangan').checked = L.pasangan;
+    tekan($('g-pasangan-baris'), 'pasangan', L.pasangan); $('g-pasangan-baris').hidden = L.jenis === 'latin';
     $('g-ukuran').value = L.ukuran; $('g-ukuran-n').textContent = L.ukuran;
     $('g-ukl').value = L.ukuranLatin; $('g-ukl-n').textContent = L.ukuranLatin;
     $('g-ukl-baris').hidden = L.jenis !== 'dua';
@@ -2202,6 +2203,7 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
     const t = $('g-src'); t.setRangeText('é', t.selectionStart, t.selectionEnd, 'end'); t.focus();
     t.dispatchEvent(new Event('input'));
   });
+  $('g-pasangan-baris').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel().pasangan = b.dataset.pasangan === 'true'; isiPanel(); ubah(); });
   $('g-jenis').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel().jenis = b.dataset.jenis; isiPanel(); ubah(); });
   $('g-rata').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel().rata = b.dataset.rata; isiPanel(); ubah(); });
   $('g-gaya').addEventListener('click', e => {
