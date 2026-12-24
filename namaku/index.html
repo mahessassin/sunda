@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namaku dalam Aksara Sunda: Kartu Nama, Label Buku, Pembatas, dan Stiker</title>
+<meta name="description" content="Tulis namamu dalam aksara Sunda, lalu cetak sebagai kartu nama, label buku, pembatas buku, atau stiker. Pilih warnanya sendiri. Gratis, dan nama tidak dikirim ke mana pun.">
+<meta name="author" content="Mahesa Muhammad Elba">
+<link rel="canonical" href="https://aksara.terus.in/sunda/namaku/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#e3eade" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141e18" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="../ikon/favicon-32.png">
+<link rel="apple-touch-icon" href="../ikon/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aksara.terus.in">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://aksara.terus.in/sunda/namaku/">
+<meta property="og:title" content="Namaku dalam aksara Sunda">
+<meta property="og:description" content="Tulis namamu dalam aksara Sunda, lalu cetak sebagai kartu nama, label buku, pembatas buku, atau stiker.">
+<meta property="og:image" content="https://aksara.terus.in/sunda/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/SundaPasanganVariable.woff2?v=1.102" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../belajar/belajar.css">
+<style>
+/* Halaman untuk anak: tanpa tombol dukungan */
+a.traktir{display:none!important}
+
+.kerja{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start;max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media (max-width:860px){.kerja{grid-template-columns:1fr}}
+.atur{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:18px}
+.atur label,.atur .judul-atur{display:block;font:600 13px var(--sans);color:var(--ink);margin:0 0 6px}
+.atur small{display:block;color:var(--soft);font-size:12px;margin-top:6px;line-height:1.45}
+.atur input[type=text]{width:100%;box-sizing:border-box;font:500 20px var(--sans);padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.atur input#ket{font-size:15px;padding:10px 12px}
+.atur input:focus{outline:2px solid var(--aksen);outline-offset:1px}
+.baris-input{display:flex;gap:8px;align-items:center}
+.kecil-btn{font:600 16px var(--sans);min-width:48px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.kecil-btn:hover{border-color:var(--aksen)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.seg button{font:500 13px var(--sans);min-height:32px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--hover);color:var(--aksen)}
+.jenis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jenis button{font:500 14px var(--sans);min-height:56px;padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;line-height:1.25}
+.jenis button small{display:block;margin:2px 0 0;font-size:11.5px;color:var(--soft)}
+.jenis button[aria-pressed=true]{border-color:var(--aksen);background:var(--hover);color:var(--aksen)}
+.warna{display:flex;gap:10px}
+.warna button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;outline-offset:2px}
+.warna button[aria-pressed=true]{border-color:var(--ink)}
+.motif{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sub-motif{display:block;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:2px 0 6px}
+.motif+.sub-motif{margin-top:12px}
+.motif button{font:500 13px var(--sans);padding:6px 6px 7px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;gap:5px}
+.motif button .contoh{display:block;height:40px;border-radius:9px;background-color:var(--latar-pilih,#eef5ea);border:1px solid rgba(0,0,0,.05)}
+.motif button[aria-pressed=true]{border-color:var(--aksen);background:var(--hover);color:var(--aksen)}
+.tombol-baris{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Pratinjau di layar */
+.pratinjau{display:grid;place-items:center;gap:14px;background:var(--hover);border-radius:20px;padding:clamp(20px,4vw,40px);min-height:320px}
+.pratinjau .cat{text-align:center;margin:0}
+.layar{display:grid;place-items:center;transform-origin:center}
+
+/* ---------- Desain item (ukuran nyata dalam mm) ---------- */
+.item{--latar:#eef5ea;--tua:#3f6b4f;--hias:#cfe3c6;--hias2:#f5e7b8;
+  position:relative;overflow:hidden;box-sizing:border-box;background:var(--latar);color:var(--tua);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.item.langit{--latar:#e8f2fb;--tua:#2c5d8a;--hias:#c6def3;--hias2:#ffe9a8}
+.item.jeruk{--latar:#fff1e3;--tua:#b5530f;--hias:#ffd6ad;--hias2:#cfe8d6}
+.item.bungur{--latar:#f3ecf9;--tua:#6a4592;--hias:#ddcdef;--hias2:#ffd9e2}
+.item::before,.item::after{content:"";position:absolute;border-radius:50%;z-index:0}
+.item::before{width:46%;aspect-ratio:1;background:var(--hias);left:-12%;top:-22%}
+.item::after{width:30%;aspect-ratio:1;background:var(--hias2);right:-8%;bottom:-14%}
+.item>*{position:relative;z-index:1;margin:0}
+/* Motif anak-anak: gambar dari --m1/--m2 (SVG buatan skrip) */
+.item.m-pola::before,.item.m-pola::after,.item.m-gambar::before,.item.m-gambar::after,.item.m-sawah::before,.item.m-sawah::after{display:none}
+.item.m-pola{background-image:var(--m1);background-size:100% 100%;background-repeat:no-repeat}
+.pembatas.m-pola .hias-tengah{visibility:hidden}
+.item.m-gambar{background-image:var(--m1),var(--m2);background-repeat:no-repeat;
+  background-position:right 3mm bottom 2.5mm,left 4mm top 3.5mm;background-size:18% auto,10mm auto}
+.label.m-gambar{padding-right:20mm;background-position:right 3.5mm center,0 0;background-size:14% auto,0 0}
+.stiker.m-gambar{background-position:center bottom 3mm,center top 4mm;background-size:23% auto,9mm auto;padding:10mm 6mm 16mm}
+.pembatas.m-gambar{padding-bottom:48mm;background-position:center bottom 10mm,right 4mm top 4mm;background-size:56% auto,11mm auto}
+.kartu.m-kacapi{background-size:42% auto,10mm auto;padding-bottom:10mm}
+.label.m-kacapi{background-size:17% auto,0 0}
+.stiker.m-kacapi{background-size:44% auto,9mm auto;background-position:center bottom 5mm,center top 4mm}
+.pembatas.m-kacapi{background-size:84% auto,11mm auto;background-position:center bottom 14mm,right 4mm top 4mm;padding-bottom:40mm}
+.item.m-sawah{background-image:var(--m1),var(--m2);background-repeat:no-repeat;background-position:center bottom,right 4mm top 3mm;background-size:100% 15mm,9mm auto;padding-bottom:14mm}
+.kartu.m-sawah{background-size:100% 22mm,9mm auto;padding-bottom:20mm}
+.label.m-sawah{background-size:100% 8mm,0 0;padding-bottom:9mm}
+.stiker.m-sawah{background-size:100% 17mm,8mm auto;background-position:center bottom,center top 4mm;padding:9mm 6mm 16mm}
+.pembatas.m-sawah{background-size:100% 44mm,11mm auto;background-position:center bottom,right 4mm top 4mm;padding-bottom:48mm}
+.item .aks{color:var(--tua);font-weight:500;line-height:1.35;white-space:nowrap}
+.item .lat{font:italic 500 1em var(--serif);color:var(--tua);opacity:.85;font-variant-numeric:lining-nums}
+.item .ket{font:500 .62em var(--sans);color:var(--tua);opacity:.75;letter-spacing:.02em}
+.item .situs{position:absolute;bottom:3mm;left:0;right:0;font:500 6.5pt var(--sans);opacity:.55}
+
+.kartu{width:85mm;height:55mm;border-radius:3mm;padding:4mm 6mm;font-size:11pt}
+.kartu .aks{font-size:var(--ukuran,26pt)}
+.label{width:90mm;height:40mm;border-radius:3mm;padding:3mm 6mm;font-size:10.5pt;align-items:flex-start;text-align:left}
+.label::before{left:auto;right:-14%;top:-30%;width:40%}
+.label .aks{font-size:var(--ukuran,24pt)}
+.label .garis-isi{display:flex;gap:4mm;width:100%;font:500 7.5pt var(--sans);margin-top:1.5mm;opacity:.8}
+.label .garis-isi span{flex:1;display:flex;gap:1.5mm;white-space:nowrap}
+.label .garis-isi span::after{content:"";flex:1;border-bottom:.3mm solid currentColor;transform:translateY(-1mm)}
+.pembatas{width:50mm;height:180mm;border-radius:3mm;padding:10mm 4mm 14mm;justify-content:flex-start;gap:4mm;font-size:11pt}
+.pembatas::before{width:90%;left:-30%;top:-6%}
+.pembatas::after{width:70%;right:-30%;bottom:-6%}
+.pembatas .aks{font-size:var(--ukuran,34pt);margin-top:16mm;line-height:1.5}
+.pembatas .lat{font-size:15pt}
+.pembatas .ket{font-size:9pt}
+.pembatas .hias-tengah{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;width:100%;overflow:hidden;opacity:.2;margin:4mm 0}
+.pembatas .hias-tengah span{font-family:'Sunda Pasangan',sans-serif;font-size:13pt;color:var(--tua);white-space:nowrap}
+.pembatas .lubang{width:5mm;height:5mm;border-radius:50%;border:.3mm dashed var(--tua);opacity:.5}
+.stiker{width:55mm;height:55mm;border-radius:50%;padding:6mm;font-size:9.5pt}
+.stiker .aks{font-size:var(--ukuran,20pt)}
+
+/* Lembar cetak A4: hanya saat mencetak */
+.lembar{display:none}
+@media print{
+  @page{size:A4;margin:5mm 8mm}
+  body{background:#fff;margin:0}
+  main{padding:0!important;margin:0!important}
+  header,footer,main>.kerja,nav,.tanpa-cetak{display:none!important}
+  .lembar{display:grid;justify-content:center;align-content:start;gap:2.5mm}
+  .lembar .item{outline:.2mm dashed #bbb;outline-offset:1.2mm;break-inside:avoid}
+  .lembar.kartu-l{grid-template-columns:repeat(2,85mm)}
+  .lembar.label-l{grid-template-columns:repeat(2,90mm);gap:4mm 4mm}
+  .lembar.pembatas-l{grid-template-columns:repeat(3,50mm);gap:6mm}
+  .lembar.stiker-l{grid-template-columns:repeat(3,55mm)}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://aksara.terus.in/sunda/namaku/#alat",
+   "name": "Namaku dalam aksara Sunda",
+   "description": "Menulis nama dalam aksara Sunda dan mencetaknya sebagai kartu nama, label buku, pembatas buku, atau stiker.",
+   "url": "https://aksara.terus.in/sunda/namaku/",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web",
+   "inLanguage": ["id", "su"],
+   "isAccessibleForFree": true,
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+   "author": { "@type": "Person", "@id": "https://aksara.terus.in/#mahesa", "name": "Mahesa Muhammad Elba" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Alih aksara Sunda", "item": "https://aksara.terus.in/sunda/" },
+    { "@type": "ListItem", "position": 2, "name": "Namaku" }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header><div class="wrap">
+  <nav class="atas" aria-label="Utama">
+    <a class="merek" href="../"><span class="aks" aria-hidden="true">ᮃ</span>Alih aksara Sunda</a>
+    <ul>
+      <li class="teks"><a href="../#alat">Alih aksara</a></li>
+      <li class="teks"><a href="../belajar/">Belajar</a></li>
+      <li class="teks"><a href="../bacaan/">Bacaan</a></li>
+      <li class="teks"><a href="../lembar-kerja/">Lembar kerja</a></li>
+      <li><a class="unduh" href="https://github.com/mahessassin/sunda-pasangan/releases/download/v1.102/SundaPasangan-1.102.zip">Unduh font</a></li>
+    </ul>
+  </nav>
+  <p class="kicker"><span class="aks" aria-hidden="true" data-aks="ngaran"></span> Untuk anak-anak</p>
+  <h1>Namaku dalam <i>aksara Sunda</i></h1>
+  <p class="lead">Ketik namamu, pilih bentuk dan warnanya, lalu cetak. Bisa jadi kartu nama, label buku, pembatas buku, atau stiker.</p>
+</div></header>
+
+<main>
+<div class="kerja">
+  <form class="atur" id="atur" onsubmit="return false" aria-label="Pengaturan">
+    <div>
+      <label for="nama">Namaku</label>
+      <div class="baris-input">
+        <input type="text" id="nama" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Ketik namamu">
+        <button type="button" class="kecil-btn" id="sisip-e" aria-label="Sisipkan huruf é">é</button>
+      </div>
+      <small>Ketik nama sesuai bunyinya. Huruf <b>e</b> dibaca seperti pada <i>emas</i>; untuk bunyi <b>é</b> seperti pada <i>Déwi</i>, pakai tombol é atau ketik è. Ejaan seperti <i>Rizky</i> sebaiknya ditulis <i>Rizki</i>.</small>
+    </div>
+    <div>
+      <span class="judul-atur">Bentuk</span>
+      <div class="jenis" role="group" aria-label="Bentuk cetakan">
+        <button type="button" data-jenis="kartu" aria-pressed="true">Kartu nama<small>10 per lembar A4</small></button>
+        <button type="button" data-jenis="label" aria-pressed="false">Label buku<small>12 per lembar A4</small></button>
+        <button type="button" data-jenis="pembatas" aria-pressed="false">Pembatas buku<small>3 per lembar A4</small></button>
+        <button type="button" data-jenis="stiker" aria-pressed="false">Stiker bulat<small>15 per lembar A4</small></button>
+      </div>
+    </div>
+    <div>
+      <span class="judul-atur">Warna</span>
+      <div class="warna" role="group" aria-label="Warna">
+        <button type="button" data-warna="daun" aria-pressed="true" aria-label="Daun (hijau)" style="background:#3f6b4f"></button>
+        <button type="button" data-warna="langit" aria-pressed="false" aria-label="Langit (biru)" style="background:#2c5d8a"></button>
+        <button type="button" data-warna="jeruk" aria-pressed="false" aria-label="Jeruk (oranye)" style="background:#d06a1c"></button>
+        <button type="button" data-warna="bungur" aria-pressed="false" aria-label="Bungur (ungu)" style="background:#6a4592"></button>
+      </div>
+    </div>
+    <div>
+      <span class="judul-atur">Motif</span>
+      <div class="motif-grup" role="group" aria-label="Motif latar">
+      <span class="sub-motif">Ceria</span>
+      <div class="motif">
+        <button type="button" data-motif="polos" aria-pressed="true"><span class="contoh" aria-hidden="true"></span>Polos</button>
+        <button type="button" data-motif="bintang" aria-pressed="false"><span class="contoh" aria-hidden="true"></span>Bintang</button>
+        <button type="button" data-motif="konfeti" aria-pressed="false"><span class="contoh" aria-hidden="true"></span>Konfeti</button>
+        <button type="button" data-motif="balon" aria-pressed="false"><span class="contoh" aria-hidden="true"></span>Balon</button>
+        <button type="button" data-motif="gelembung" aria-pressed="false"><span class="contoh" aria-hidden="true"></span>Gelembung</button>
+      </div>
+      <span class="sub-motif">Nuansa Sunda</span>
+      <div class="motif">
+        <button type="button" data-motif="angklung" aria-pressed="false"><span class="contoh" aria-hidden="true"></span>Angklung</button>
+        <button type="button" data-motif="kacapi" aria-pressed="false"><span class="contoh" aria-hidden="true"></span>Kacapi</button>
+        <button type="button" data-motif="megamendung" aria-pressed="false"><span class="contoh" aria-hidden="true"></span>Mega Mendung</button>
+        <button type="button" data-motif="padi" aria-pressed="false"><span class="contoh" aria-hidden="true"></span>Padi</button>
+        <button type="button" data-motif="bilik" aria-pressed="false"><span class="contoh" aria-hidden="true"></span>Bilik</button>
+        <button type="button" data-motif="sawah" aria-pressed="false"><span class="contoh" aria-hidden="true"></span>Sawah</button>
+      </div>
+      </div>
+    </div>
+    <div>
+      <label for="ket">Keterangan <span style="font-weight:400;color:var(--soft)">(opsional)</span></label>
+      <input type="text" id="ket" maxlength="40" autocomplete="off" placeholder="Misalnya: Kelas 4">
+    </div>
+    <div>
+      <span class="judul-atur">Konsonan mati di tengah nama</span>
+      <div class="seg" role="group" aria-label="Konsonan mati">
+        <button type="button" data-mati="pamaeh" aria-pressed="true">Pamaéh (baku)</button>
+        <button type="button" data-mati="pasangan" aria-pressed="false">Pasangan</button>
+      </div>
+    </div>
+    <div class="tombol-baris">
+      <button type="button" class="utama" id="cetak">Cetak / simpan PDF</button>
+      <a class="biasa" id="ke-alat" href="../#alat" style="display:inline-flex;align-items:center;text-decoration:none;font:500 14px var(--sans);min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);color:var(--ink)">Jadikan gambar</a>
+    </div>
+    <small style="margin-top:-8px">Nama hanya diproses di perangkatmu: tidak disimpan dan tidak dikirim ke mana pun.</small>
+  </form>
+
+  <div class="pratinjau" aria-label="Pratinjau">
+    <div class="layar" id="layar"></div>
+    <p class="cat" id="info"></p>
+  </div>
+</div>
+<div class="lembar" id="lembar" aria-hidden="true"></div>
+</main>
+
+<footer><div class="wrap sempit">
+  <span class="aks" lang="su-Sund">ᮠᮒᮥᮁ ᮔᮥᮠᮥᮔ᮪</span>
+  Bagian dari <a href="../">Alih aksara Sunda</a>, dibuat oleh <a href="https://github.com/mahessassin">Mahesa Muhammad Elba</a>. Aksara ditampilkan dengan font <a href="https://github.com/mahessassin/sunda-pasangan">Sunda Pasangan</a>.
+</div></footer>
+
+<script src="../transliterasi.js"></script>
+<script src="../belajar/belajar.js"></script>
+<script>
+{
+  const { alihAksara } = window.AksaraSunda;
+  const garis = window.latihan_garis || (s => s);
+  const $ = id => document.getElementById(id);
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const JUMLAH = { kartu: 10, label: 12, pembatas: 3, stiker: 15 };
+  // Lebar ruang teks tiap bentuk (mm) dan ukuran huruf terbesar (pt)
+  const RUANG = { kartu: [72, 30], label: [76, 26], pembatas: [42, 34], stiker: [42, 22] };
+  const st = { jenis: 'kartu', warna: 'daun', mati: 'pamaeh', motif: 'polos' };
+
+  // ---- Motif anak-anak (SVG kecil, warna cerah) ----
+  const LATAR = { daun: '#eef5ea', langit: '#e8f2fb', jeruk: '#fff1e3', bungur: '#f3ecf9' };
+  const CERAH = ['#ff6b6b', '#ffc63d', '#4dabf7', '#51cf66', '#b197fc', '#ff8cc6', '#ff922b'];
+  const svg = (vb, isi) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${vb}'>${isi}</svg>`)}")`;
+  const bintang = (x, y, r, w, rot = 0) => {
+    let d = ''; for (let i = 0; i < 10; i++) { const a = (rot - 90 + i * 36) * Math.PI / 180, rr = i % 2 ? r * .46 : r; d += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1); }
+    return `<path d='${d}Z' fill='${w}' stroke='${w}' stroke-width='${(r * .25).toFixed(1)}' stroke-linejoin='round'/>`;
+  };
+  const balon = (x, y, w, rot) => `<g transform='rotate(${rot} ${x} ${y + 12})'><path d='M${x} ${y + 10} q-3 6 1 11 t0 10' fill='none' stroke='#9aa3ad' stroke-width='.9'/><path d='M${x - 1.8} ${y + 11} h3.6 l-1.8 -2.6z' fill='${w}'/><ellipse cx='${x}' cy='${y}' rx='7.5' ry='9.2' fill='${w}'/><ellipse cx='${x - 2.6}' cy='${y - 3.6}' rx='1.6' ry='2.6' fill='#fff' opacity='.55' transform='rotate(-25 ${x - 2.6} ${y - 3.6})'/></g>`;
+  const gelembung = (x, y, r, w) => `<circle cx='${x}' cy='${y}' r='${r}' fill='${w}' fill-opacity='.3' stroke='${w}' stroke-width='1.2'/><path d='M${x - r * .55} ${y - r * .15} a${r * .6} ${r * .6} 0 0 1 ${r * .45} ${-r * .45}' fill='none' stroke='#fff' stroke-width='${(r * .18).toFixed(1)}' stroke-linecap='round'/>`;
+  const MOTIF = {
+    bintang: () => ({ isi: (
+      bintang(16, 18, 8, CERAH[1], 10) + bintang(66, 12, 4.5, CERAH[5], -8) + bintang(84, 58, 9, CERAH[1], -14) + bintang(36, 64, 5.5, CERAH[2], 20) + bintang(10, 88, 3.5, CERAH[4]) + bintang(60, 90, 4, CERAH[3], 30)
+      + `<circle cx='46' cy='34' r='2' fill='${CERAH[6]}'/><circle cx='88' cy='28' r='1.6' fill='${CERAH[2]}'/><circle cx='24' cy='46' r='1.4' fill='${CERAH[5]}'/><circle cx='78' cy='86' r='1.8' fill='${CERAH[4]}'/>`), ubin: 22 }),
+    konfeti: () => {
+      let k = ''; const pt = [[12, 10], [40, 22], [74, 8], [90, 40], [58, 46], [22, 52], [8, 80], [44, 82], [76, 72], [62, 96], [30, 34], [86, 90]];
+      pt.forEach(([x, y], i) => { const w = CERAH[i % 7], r = (i * 47) % 180;
+        k += i % 3 === 0 ? `<rect x='${x - 5}' y='${y - 1.6}' width='10' height='3.2' rx='1' fill='${w}' transform='rotate(${r} ${x} ${y})'/>`
+          : i % 3 === 1 ? `<circle cx='${x}' cy='${y}' r='2.6' fill='${w}'/>`
+          : `<path d='M${x - 6} ${y} q1.5 -3 3 0 t3 0 t3 0 t3 0' fill='none' stroke='${w}' stroke-width='1.8' stroke-linecap='round' transform='rotate(${r} ${x} ${y})'/>`; });
+      return { isi: k, ubin: 20 };
+    },
+    balon: () => ({ isi: (balon(20, 18, CERAH[0], -8) + balon(72, 10, CERAH[2], 10) + balon(52, 58, CERAH[1], 4) + balon(88, 66, CERAH[3], -6) + balon(14, 70, CERAH[4], 8)), ubin: 26 }),
+    gelembung: () => ({ isi: (gelembung(18, 20, 10, CERAH[2]) + gelembung(62, 14, 6, CERAH[5]) + gelembung(84, 50, 11, CERAH[4]) + gelembung(40, 56, 5, CERAH[3]) + gelembung(14, 82, 7, CERAH[1]) + gelembung(62, 86, 9, CERAH[2]) + gelembung(90, 92, 3.5, CERAH[0])), ubin: 24 }),
+    angklung: () => {
+      // Angklung: rangka bambu dengan dua tabung, ditemani not balok
+      const tabung = `fill='#efc35c' stroke='#9c6a20' stroke-width='1.6'`, rangka = `fill='#d39a38' stroke='#9c6a20' stroke-width='1.6'`;
+      const g = '#9c6a20';
+      // Tabung: badan bawah dengan celah gelap, lidah atas dipotong miring
+      const tb = (x, w, yLidah, yBadan, yBawah) => { const lx = x + w * .3, lw = w * .4;
+        return `<path d='M${lx} ${yBadan + 4}V${yLidah + 6}L${lx + lw} ${yLidah}V${yBadan + 4}Z' ${tabung} stroke-linejoin='round'/>`
+          + `<path d='M${x} ${yBadan}Q${x + w / 2} ${yBadan - 4} ${x + w} ${yBadan}V${yBawah - 5}Q${x + w} ${yBawah} ${x + w - 5} ${yBawah}H${x + 5}Q${x} ${yBawah} ${x} ${yBawah - 5}Z' ${tabung}/>`
+          + `<path d='M${x + 3} ${yBadan + 1}Q${x + w / 2} ${yBadan + 6} ${x + w - 3} ${yBadan + 1}' fill='none' stroke='${g}' stroke-width='2.4' stroke-linecap='round'/>`
+          + `<path d='M${x} ${yBawah - 14}h${w}' stroke='${g}' stroke-width='1.4'/>`; };
+      const tiang = x => `<rect x='${x}' y='6' width='7' height='102' rx='3.5' ${rangka}/><path d='M${x} 32h7M${x} 80h7' stroke='${g}' stroke-width='1.4'/>`;
+      const angklung = tb(22, 28, 16, 64, 106) + tb(55, 22, 32, 78, 106) + tiang(11) + tiang(82)
+        + `<rect x='6' y='6' width='88' height='7' rx='3.5' ${rangka}/><rect x='6' y='50' width='88' height='6' rx='3' ${rangka}/><rect x='4' y='104' width='92' height='11' rx='5' ${rangka}/><path d='M30 104v11M70 104v11' stroke='${g}' stroke-width='1.4'/>`;
+      const not = `<g fill='${CERAH[0]}' stroke='${CERAH[0]}' stroke-width='2.6' stroke-linecap='round'><ellipse cx='11' cy='40' rx='6.5' ry='4.8' transform='rotate(-20 11 40)' stroke='none'/><path d='M17 38V10q6 4 9 11' fill='none'/></g>`
+        + `<g fill='${CERAH[2]}' stroke='${CERAH[2]}' stroke-width='2.6'><ellipse cx='36' cy='36' rx='6.5' ry='4.8' transform='rotate(-20 36 36)' stroke='none'/><ellipse cx='54' cy='31' rx='6.5' ry='4.8' transform='rotate(-20 54 31)' stroke='none'/><path d='M42 34V9M60 29V4' fill='none'/><path d='M42 9L60 4V9L42 14Z' stroke-width='1'/></g>`;
+      return { m1: svg('0 0 100 118', angklung), m2: svg('0 0 64 48', not) };
+    },
+    kacapi: () => {
+      // Kacapi parahu: badan kayu berbentuk perahu, dawai, dan inang (penyangga dawai)
+      const k = '#7a4a1e';
+      let dawai = '', inang = '';
+      for (let i = 0; i < 7; i++) { const y = 22 + i * 3; dawai += `<path d='M24 ${y}H138' stroke='#fbefd5' stroke-width='.9'/>`; const x = 52 + i * 10; inang += `<path d='M${x - 2.5} ${y + 1.6}L${x} ${y - 1.4}L${x + 2.5} ${y + 1.6}Z' fill='#5b3714'/>`; }
+      const badan = `<path d='M8 30Q14 10 80 11Q146 10 152 30Q146 50 80 49Q14 50 8 30Z' fill='#b9773a' stroke='${k}' stroke-width='2'/><path d='M20 30Q24 17 80 18Q136 17 140 30Q136 43 80 42Q24 43 20 30Z' fill='#d79e5c'/>`
+        + `<circle cx='12' cy='30' r='5' fill='#d79e5c' stroke='${k}' stroke-width='1.6'/><circle cx='148' cy='30' r='5' fill='#d79e5c' stroke='${k}' stroke-width='1.6'/>`
+        + [0, 1, 2, 3, 4, 5, 6].map(i => `<circle cx='140' cy='${22 + i * 3}' r='1.3' fill='${k}'/>`).join('');
+      return { m1: svg('0 0 160 60', badan + dawai + inang), m2: MOTIF.angklung().m2 };
+    },
+    megamendung: () => {
+      // Batik Mega Mendung (Cirebon): awan berlapis dengan gradasi warna
+      const MM = { daun: ['#3f6b4f', '#6f9a7c', '#a9c9b1', '#e2efe5'], langit: ['#2c5d8a', '#5b88b5', '#9dbfe0', '#dceaf7'], jeruk: ['#b5530f', '#d98544', '#f0b884', '#fde6cf'], bungur: ['#6a4592', '#9172b5', '#bfa9d8', '#ece3f6'] }[st.warna];
+      const awan = 'M-34 8C-40-4-28-14-18-10C-16-22 0-26 8-16C16-26 34-20 32-6C42-4 42 12 30 12L-28 12C-34 12-36 10-34 8Z';
+      const lapis = (x, y, sk) => [1, .76, .52, .3].map((f, i) => `<path d='${awan}' fill='${MM[i]}' transform='translate(${x} ${y + (1 - f) * 7 * sk}) scale(${(sk * f).toFixed(2)})'/>`).join('');
+      return { isi: lapis(32, 26, .78) + lapis(80, 74, .62) + lapis(8, 84, .45), ubin: 26 };
+    },
+    padi: () => {
+      // Tangkai padi menguning dengan daun hijau
+      const tangkai = (tx, ty, sk) => { let g = '';
+        for (let i = 0; i < 8; i++) { const t = i / 7, x = (1 - t) ** 2 * 18 + 2 * (1 - t) * t * 30 + t * t * 34, y = (1 - t) ** 2 * 10 + 2 * (1 - t) * t * 4 + t * t * 28;
+          const a = Math.atan2(2 * (1 - t) * (4 - 10) + 2 * t * (28 - 4), 2 * (1 - t) * (30 - 18) + 2 * t * (34 - 30)) * 180 / Math.PI;
+          g += `<ellipse cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' rx='2.2' ry='3.6' fill='${i % 2 ? '#e9b949' : '#f2c95e'}' transform='rotate(${(a + 90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})'/>`; }
+        return `<g transform='translate(${tx} ${ty}) scale(${sk})'><path d='M8 80Q10 40 18 10Q30 4 34 28' fill='none' stroke='#8aa63a' stroke-width='1.8' stroke-linecap='round'/><path d='M9 64Q-6 46-2 30Q6 48 11 56Z' fill='#6fbf5a'/><path d='M10 52Q26 38 30 24Q22 42 11 47Z' fill='#86cf6a'/>${g}</g>`; };
+      return { isi: tangkai(6, 4, .95) + tangkai(56, 40, .8) + `<circle cx='80' cy='14' r='2' fill='#e9b949'/><circle cx='40' cy='90' r='1.6' fill='#e9b949'/>`, ubin: 22 };
+    },
+    bilik: () => {
+      // Anyaman bambu (bilik): bilah mendatar dan tegak bergantian
+      const h = (x, y) => [0, 1, 2].map(i => `<rect x='${x + 2}' y='${y + 2 + i * 15.5}' width='46' height='13' rx='3' fill='#ecd08f' stroke='#c19346' stroke-width='1.2'/>`).join('');
+      const v = (x, y) => [0, 1, 2].map(i => `<rect x='${x + 2 + i * 15.5}' y='${y + 2}' width='13' height='46' rx='3' fill='#ddb466' stroke='#b4863a' stroke-width='1.2'/>`).join('');
+      return { isi: h(0, 0) + v(50, 0) + v(0, 50) + h(50, 50), ubin: 13 };
+    },
+    sawah: () => {
+      // Pemandangan Sunda: gunung, sawah berundak, dan saung
+      const sawah = `<path d='M0 58L46 26Q60 18 74 26L122 52L152 38L200 56V90H0Z' fill='#a8c8b4'/>`
+        + `<path d='M0 64Q100 50 200 64V90H0Z' fill='#7fbf5f'/><path d='M0 72Q100 60 200 72V90H0Z' fill='#a6d873'/><path d='M0 80Q100 70 200 80V90H0Z' fill='#86c763'/>`
+        + `<path d='M0 64Q100 50 200 64M0 72Q100 60 200 72M0 80Q100 70 200 80' fill='none' stroke='#5e9e46' stroke-width='1'/>`
+        + [20, 40, 60, 80, 100, 120, 140, 160, 180].map((x, i) => `<path d='M${x - 2} ${76 + (i % 2) * 8 - Math.abs(100 - x) * .03}l2-4l2 4' fill='none' stroke='#4f8f3a' stroke-width='1'/>`).join('')
+        + `<path d='M150 63V54M164 63V54' stroke='#7a4e2a' stroke-width='1.6'/><rect x='149' y='56' width='16' height='3' fill='#c9924a'/><path d='M144 55L157 45L170 55Z' fill='#5d3a1e'/>`;
+      return { m1: `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 22 200 68' preserveAspectRatio='xMidYMax slice'>${sawah}</svg>`)}")`,
+        m2: svg('0 0 40 40', `<circle cx='20' cy='20' r='13' fill='#ffd43b' stroke='#ffb020' stroke-width='2'/>`) };
+    },
+  };
+  // Satu SVG utuh seukuran bentuknya (tanpa background-repeat: lebih andal saat dicetak ke PDF)
+  const UKURAN = { kartu: [85, 55], label: [90, 40], pembatas: [50, 180], stiker: [55, 55] };
+  // Jendela polos di belakang teks: diukur dari posisi teks sebenarnya (mm), dikelompokkan per blok
+  const jendela = el => {
+    const f = 25.4 / 96, r0 = el.getBoundingClientRect(), [W, H] = UKURAN[st.jenis];
+    const kotak = [...el.querySelectorAll('.aks,.lat,.ket,.garis-isi,.situs')].map(c => c.getBoundingClientRect())
+      .filter(r => r.width).map(r => [(r.left - r0.left) * f, (r.top - r0.top) * f, (r.right - r0.left) * f, (r.bottom - r0.top) * f]).sort((a, b) => a[1] - b[1]);
+    const blok = [];
+    kotak.forEach(k => { const b = blok[blok.length - 1];
+      if (b && k[1] - b[3] < 5) { b[0] = Math.min(b[0], k[0]); b[2] = Math.max(b[2], k[2]); b[3] = Math.max(b[3], k[3]); } else blok.push([...k]); });
+    return blok.map(([x1, y1, x2, y2]) => [Math.max(0, x1 - 3), Math.max(0, y1 - 1.5), Math.min(W, x2 + 3), Math.min(H, y2 + 1.5)]);
+  };
+  const pola = (isi, ubin, jdl) => {
+    const [W, H] = UKURAN[st.jenis], k = (ubin / 100).toFixed(3);
+    let u = ''; for (let y = 1; y < H; y += ubin) for (let x = 1; x < W; x += ubin) u += `<use href='#t' transform='translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})'/>`;
+    // Jendela oval polos di belakang nama: dipotong dengan clip-path (tanpa transparansi, aman di semua penampil PDF)
+    const n = v => v.toFixed(2);
+    const lubang = `M0 0H${W}V${H}H0Z` + jdl.map(([a, b, c, d]) => { const r = Math.min(3, (c - a) / 2, (d - b) / 2);
+      return `M${n(a + r)} ${n(b)}H${n(c - r)}A${r} ${r} 0 0 1 ${n(c)} ${n(b + r)}V${n(d - r)}A${r} ${r} 0 0 1 ${n(c - r)} ${n(d)}H${n(a + r)}A${r} ${r} 0 0 1 ${n(a)} ${n(d - r)}V${n(b + r)}A${r} ${r} 0 0 1 ${n(a + r)} ${n(b)}Z`; }).join('');
+    return svg(`0 0 ${W} ${H}`, `<defs><g id='t'>${isi}</g><clipPath id='c'><path clip-rule='evenodd' d='${lubang}'/></clipPath></defs><g clip-path='url(#c)'>${u}</g>`);
+  };
+  const gayaMotif = el => { const f = MOTIF[st.motif]; if (!f) return ''; let m = f(); if (m.isi) m = { m1: pola(m.isi, m.ubin, jendela(el)) }; return `--m1:${m.m1};` + (m.m2 ? `--m2:${m.m2};` : ''); };
+  const kelasMotif = () => ({ polos: '', angklung: ' m-gambar', kacapi: ' m-gambar m-kacapi', sawah: ' m-sawah' })[st.motif] ?? ' m-pola';
+  // Contoh kecil di tombol motif
+  const contohMotif = () => document.querySelectorAll('[data-motif]').forEach(b => { const f = MOTIF[b.dataset.motif], c = b.querySelector('.contoh'); if (!f) return; const m = f();
+    if (b.dataset.motif === 'sawah') Object.assign(c.style, { backgroundImage: m.m1, backgroundRepeat: 'no-repeat', backgroundSize: '100% 100%' });
+    else if (m.m2) Object.assign(c.style, { backgroundImage: m.m1, backgroundRepeat: 'no-repeat', backgroundSize: 'auto 80%', backgroundPosition: 'center bottom' });
+    else Object.assign(c.style, { backgroundImage: svg('0 0 100 100', m.isi), backgroundSize: '44px 44px' }); });
+
+  const isi = (nama, ket) => {
+    const aks = `<p class="aks" lang="su-Sund">${garis(alihAksara(nama, { pasangan: st.mati === 'pasangan' }))}</p>`;
+    const lat = `<p class="lat">${e(nama)}</p>`, k = ket ? `<p class="ket">${e(ket)}</p>` : '';
+    if (st.jenis === 'label') return aks + lat + (k || '<p class="garis-isi"><span>Kelas</span><span>Buku</span></p>');
+    if (st.jenis === 'pembatas') { const kecil = `<span>${garis(alihAksara(nama, { pasangan: st.mati === 'pasangan' }))}</span>`; return '<span class="lubang"></span>' + aks + lat + k + `<span class="hias-tengah" aria-hidden="true">${kecil.repeat(5)}</span>` + '<p class="situs">aksara Sunda · aksara.terus.in</p>'; }
+    return aks + lat + k;
+  };
+
+  // Ukuran aksara menyesuaikan panjang nama agar tidak terpotong
+  const pasUkuran = el => {
+    const a = el.querySelector('.aks'); if (!a) return;
+    const [mm0, maks] = RUANG[st.jenis], mm = (st.motif === 'angklung' || st.motif === 'kacapi') && st.jenis === 'label' ? 62 : mm0, lebar = mm * 96 / 25.4;
+    let pt = maks; el.style.setProperty('--ukuran', pt + 'pt');
+    while (a.scrollWidth > lebar && pt > 9) { pt -= 1; el.style.setProperty('--ukuran', pt + 'pt'); }
+    return pt;
+  };
+
+  const gambar = () => {
+    const nama = $('nama').value.replace(/è/g, 'é').trim() || 'Ngaran Abdi';
+    const ket = $('ket').value.trim();
+    $('layar').style.zoom = '';
+    const kelas = `item ${st.jenis} ${st.warna === 'daun' ? '' : st.warna}${kelasMotif()}`;
+    document.querySelector('.motif-grup').style.setProperty('--latar-pilih', LATAR[st.warna]); contohMotif();
+    $('layar').innerHTML = `<div class="${kelas}">${isi(nama, ket)}</div>`;
+    const el = $('layar').firstChild, pt = pasUkuran(el), gm = gayaMotif(el);
+    el.style.cssText += gm;
+    // Pratinjau diperkecil bila lebih lebar dari ruang yang ada
+    const lay = $('layar'), w = lay.parentElement.clientWidth - 40, iw = lay.firstChild.offsetWidth, ih = lay.firstChild.offsetHeight;
+    const z = Math.min(1.6, w / iw, st.jenis === 'pembatas' ? 460 / ih : 9);
+    lay.style.zoom = z.toFixed(3);
+    $('info').textContent = `Satu lembar A4 berisi ${JUMLAH[st.jenis]} buah. Gunting mengikuti garis putus-putus.`;
+    const satu = `<div class="${kelas}" style="--ukuran:${pt}pt;${gm.replace(/"/g, '&quot;')}">${isi(nama, ket)}</div>`;
+    $('lembar').className = `lembar ${st.jenis}-l`;
+    $('lembar').innerHTML = satu.repeat(JUMLAH[st.jenis]);
+    $('ke-alat').href = '../?teks=' + encodeURIComponent(nama) + '#alat';
+  };
+
+  const tekan = (attr, nilai) => document.querySelectorAll(`[data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === nilai));
+  ['jenis', 'warna', 'mati', 'motif'].forEach(a => document.querySelectorAll(`[data-${a}]`).forEach(b => b.addEventListener('click', () => { st[a] = b.dataset[a]; tekan(a, st[a]); gambar(); })));
+  $('nama').addEventListener('input', ev => {
+    const t = ev.target; if (t.value.includes('è')) { const p = t.selectionStart; t.value = t.value.replace(/è/g, 'é'); t.setSelectionRange(p, p); }
+    gambar();
+  });
+  $('ket').addEventListener('input', gambar);
+  $('sisip-e').addEventListener('mousedown', ev => ev.preventDefault());
+  $('sisip-e').addEventListener('click', () => { const t = $('nama'); t.setRangeText('é', t.selectionStart, t.selectionEnd, 'end'); t.focus(); gambar(); });
+  $('cetak').addEventListener('click', () => { window.lacak?.('namaku_cetak', { bentuk: st.jenis, warna: st.warna, motif: st.motif }); print(); });
+  addEventListener('resize', gambar);
+  document.fonts.ready.then(gambar); gambar();
+}
+</script>
+</body>
+</html>
