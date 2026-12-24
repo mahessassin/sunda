@@ -133,7 +133,7 @@ HALAMAN = Template(r'''<!DOCTYPE html>
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${judul} dalam aksara Sunda">
 <meta property="og:description" content="Lirik kakawihan ${judul} dalam aksara Sunda, dengan bacaan dan artinya.">
-<meta property="og:image" content="https://aksara.terus.in/sunda/og.png">
+<meta property="og:image" content="https://aksara.terus.in/sunda/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../fonts/SundaPasanganVariable.woff2?v=1.102" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -260,7 +260,7 @@ INDEKS = Template(r'''<!DOCTYPE html>
 <meta property="og:url" content="https://aksara.terus.in/sunda/bacaan/">
 <meta property="og:title" content="Bacaan aksara Sunda: kakawihan, pupuh, sisindiran">
 <meta property="og:description" content="Teks Sunda tradisional dalam aksara Sunda, dengan bacaan dan artinya.">
-<meta property="og:image" content="https://aksara.terus.in/sunda/og.png">
+<meta property="og:image" content="https://aksara.terus.in/sunda/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/SundaPasanganVariable.woff2?v=1.102" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
