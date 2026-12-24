@@ -19,7 +19,6 @@ Situs ini hanya berisi HTML, CSS, dan JavaScript biasa, tanpa proses build. Mesi
 |---|---|
 | `_alat/menu.py` | Memasang menu atas di semua halaman berbahasa Indonesia |
 | `_alat/buat-bacaan.py` | Membuat halaman bacaan dari data kakawihan |
-| `_alat/buat-su.py` | Membuat versi bahasa Sunda dari `index.html` |
 
 Semua pengolahan teks terjadi di browser pengguna. Tidak ada teks atau nama yang dikirim ke server.
 

@@ -3,7 +3,6 @@
 
 Menu: Alih aksara · Dokumen · Font · Keyboard · Belajar ▾ (7 Pelajaran, Bacaan, Lembar kerja, Namaku) · Unduh font.
 Di ponsel menjadi tombol ☰. Tombol "Unduh font" yang sudah ada di tiap halaman dipertahankan apa adanya.
-Versi bahasa Sunda (su/) sengaja TIDAK disentuh.
 
 Pakai: python3 _alat/menu.py   (dari akar repo)
 """

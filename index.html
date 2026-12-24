@@ -115,7 +115,7 @@
      "name": "Bagaimana menulis e, é, dan eu dalam aksara Sunda?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Bahasa Sunda punya tiga bunyi e. Huruf e (pepet) ditulis dengan rarangkén pamepet, é (taling) dengan panéléng, dan eu dengan paneuleung. Di alat ini, ketik é dengan tombol Sisipkan é, atau ketik è yang otomatis menjadi é."
+      "text": "Bahasa Sunda punya tiga bunyi e. Huruf e (pepet) ditulis dengan rarangkén pamepet, é (taling) dengan panéléng, dan eu dengan paneuleung. Di alat ini, ketik é dengan tombol Sisipkan é, atau ketik .e atau è yang otomatis menjadi é."
      }
     },
     {
@@ -762,7 +762,7 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
       </div>
       <div class="row contoh" id="contoh" aria-label="Contoh"></div>
       <p class="cat hanya-balik">Tempel tulisan aksara Sunda di sini, atau ketik memakai tata letak keyboard Complete Standard Sundanese: <kbd>s</kbd><kbd>u</kbd><kbd>n</kbd><kbd>\</kbd><kbd>d</kbd> → <span class="aks">ᮞᮥᮔ᮫ᮓ</span>.</p>
-      <p class="cat hanya-maju">e = pepet, é = taling (ketik è juga bisa), eu = paneuleung. Tanda petik memisahkan suku kata: <b>pir'la</b> tidak jadi panyiku, <b>ma'af</b> jadi <span class="aks">ᮙᮃᮖ᮪</span>.</p>
+      <p class="cat hanya-maju">e = pepet, é = taling (ketik .e atau è juga bisa), eu = paneuleung. Tanda petik memisahkan suku kata: <b>pir'la</b> tidak jadi panyiku, <b>ma'af</b> jadi <span class="aks">ᮙᮃᮖ᮪</span>.</p>
     </div>
     <div class="kolom">
       <div class="lbl lbl-hasil"><span><span id="lbl-kanan">Aksara Sunda</span> <span class="aks hanya-maju" aria-hidden="true">ᮃᮊ᮫ᮞᮛ ᮞᮥᮔ᮫ᮓ</span></span>
@@ -1089,7 +1089,7 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
     </details>
     <details>
       <summary><h3>Bagaimana menulis e, é, dan eu dalam aksara Sunda?</h3></summary>
-      <p>Bahasa Sunda punya tiga bunyi e. <b>e</b> (pepet) ditulis dengan pamepet <span class="aks" lang="su-Sund">ᮊᮨ</span>, <b>é</b> (taling) dengan panéléng <span class="aks" lang="su-Sund">ᮊᮦ</span>, dan <b>eu</b> dengan paneuleung <span class="aks" lang="su-Sund">ᮊᮩ</span>. Di alat ini, ketik é dengan tombol <b>Sisipkan é</b>, atau ketik è yang otomatis menjadi é.</p>
+      <p>Bahasa Sunda punya tiga bunyi e. <b>e</b> (pepet) ditulis dengan pamepet <span class="aks" lang="su-Sund">ᮊᮨ</span>, <b>é</b> (taling) dengan panéléng <span class="aks" lang="su-Sund">ᮊᮦ</span>, dan <b>eu</b> dengan paneuleung <span class="aks" lang="su-Sund">ᮊᮩ</span>. Di alat ini, ketik é dengan tombol <b>Sisipkan é</b>, atau ketik .e atau è yang otomatis menjadi é.</p>
     </details>
     <details>
       <summary><h3>Kenapa aksara Sunda tampil kotak-kotak atau pasangannya tidak muncul?</h3></summary>
@@ -1279,12 +1279,13 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
   $('m-mati').addEventListener('click', () => setMode(false));
   $('ukuran').addEventListener('input', e => { setUkuran(e.target.value); simpan('ukuran-2', e.target.value); });
   $('tebal').addEventListener('input', e => { setTebal(e.target.value); simpan('tebal-2', e.target.value); });
-  // è otomatis menjadi é, kursor tetap di tempatnya
+  // è dan .e otomatis menjadi é, kursor tetap di tempatnya
   const ganti_e = el => {
-    if (!/[èÈ]/.test(el.value)) return;
-    const a = el.selectionStart, b = el.selectionEnd;
-    el.value = el.value.replace(/è/g, 'é').replace(/È/g, 'É');
-    el.setSelectionRange(a, b);
+    const v = el.value; if (!/[èÈ]|\.[eE]/.test(v)) return;
+    const f = t => t.replace(/è/g, 'é').replace(/È/g, 'É').replace(/(^|[\s\p{L}'"(^])\.([eE])/gu, (m, a, b) => a + (b === 'E' ? 'É' : 'é'));
+    const baru = f(v); if (baru === v) return;
+    const a = f(v.slice(0, el.selectionStart)).length, b = f(v.slice(0, el.selectionEnd)).length;
+    el.value = baru; el.setSelectionRange(a, b);
   };
   window.gantiE = ganti_e;
   latin.addEventListener('input', () => { if (arah === 'maju') ganti_e(latin); tulis(); });

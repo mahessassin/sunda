@@ -325,7 +325,7 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
         <button type="button" class="tbl" data-format="tautan" title="Tautan (Ctrl/⌘ + K)" aria-label="Sisipkan tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
       </div>
       <div class="seg seg-mati" role="group" aria-label="Konsonan mati di tengah kata"><button type="button" data-atur="pasangan" data-nilai="1" title="Konsonan mati di tengah kata ditulis dengan pasangan">Pasangan</button><button type="button" data-atur="pasangan" data-nilai="0" title="Konsonan mati di tengah kata ditulis dengan pamaéh">Pamaéh</button></div>
-      <p class="catat">Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗. Ketik dalam huruf Latin. Bunyi <b>é</b> pakai tombol ini atau ketik è. Angka otomatis diapit <b>| |</b>.</p>
+      <p class="catat">Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗. Ketik dalam huruf Latin. Bunyi <b>é</b> pakai tombol ini atau ketik .e atau è. Angka otomatis diapit <b>| |</b>.</p>
     </div>
     <div id="daftar"></div>
     <div class="tambah">
@@ -371,7 +371,7 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
     <h3>Menulis</h3>
     <p>Ketik dalam huruf Latin di kolom <b>Tulis</b>. Hasilnya langsung tampil dalam aksara Sunda di kertas. Klik bagian mana pun di kertas untuk menyuntingnya.</p>
     <ul>
-      <li><b>e</b> dibaca seperti pada <i>emas</i> (pepet), <b>é</b> seperti pada <i>Déwi</i>, dan <b>eu</b> seperti pada <i>beureum</i>. Untuk é, pakai tombol <b>é</b> atau ketik è.</li>
+      <li><b>e</b> dibaca seperti pada <i>emas</i> (pepet), <b>é</b> seperti pada <i>Déwi</i>, dan <b>eu</b> seperti pada <i>beureum</i>. Untuk é, pakai tombol <b>é</b> atau ketik .e atau è.</li>
       <li>Angka otomatis ditulis dengan angka Sunda dan diapit garis: 2026 → <span class="aks" data-aks="2026"></span>.</li>
       <li>Konsonan mati di tengah kata bisa ditulis dengan <b>pasangan</b> (<i>Sunda</i> → <span class="aks" data-aks="Sunda"></span>) atau <b>pamaéh</b> (<span class="aks" data-aks="Sunda" data-pamaeh></span>). Pilih dengan tombol <b>Pasangan / Pamaéh</b> di atas kolom Tulis.</li>
     </ul>
@@ -600,8 +600,13 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
   };
   $('berkas-gbr').addEventListener('change', e => { const f = e.target.files[0]; if (f) pasangGambar(f, targetGbr); });
 
-  // Ketik: è otomatis menjadi é (bunyi é)
-  const betulkanE = el => { if (!el.value.includes('è')) return; const p = el.selectionStart; el.value = el.value.replace(/è/g, 'é'); el.setSelectionRange(p, p); };
+  // Ketik: è dan .e otomatis menjadi é (bunyi é), kursor tetap di tempatnya
+  const betulkanE = el => {
+    const v = el.value; if (!/[èÈ]|\.[eE]/.test(v)) return;
+    const f = t => t.replace(/è/g, 'é').replace(/È/g, 'É').replace(/(^|[\s\p{L}'"(^])\.([eE])/gu, (m, a, b) => a + (b === 'E' ? 'É' : 'é'));
+    const baru = f(v); if (baru === v) return;
+    const p = f(v.slice(0, el.selectionStart)).length; el.value = baru; el.setSelectionRange(p, p);
+  };
   daftar.addEventListener('input', e => {
     const t = e.target, b = blokDari(t); if (!b) return;
     if (t.dataset.aksi === 'teks') {
