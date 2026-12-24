@@ -1213,7 +1213,7 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
   $('arah-maju').addEventListener('click', () => setArah('maju'));
   $('arah-balik').addEventListener('click', () => setArah('balik'));
   $('ke-gambar').addEventListener('click', () => {
-    window.editorAksara?.muat(arah === 'maju' ? latin.value : balik(latin.value));
+    window.editorAksara?.muat(arah === 'maju' ? latin.value : balik(latin.value), { pasangan });
     document.getElementById('gambar').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
@@ -2512,10 +2512,11 @@ Cai karacak ninggang batu, laun-laun jadi legok.</textarea>
 
   // Dipanggil dari tombol "Buat gambar" di alat alih aksara
   window.editorAksara = {
-    muat(src) {
+    muat(src, opsi = {}) {
       if (!st.lapis.length) st.lapis.push(lapisBaru({ jenis: 'dua', ukuran: 84, ukuranLatin: 32 }));
       const L = st.lapis[0];
       L.src = (src || '').trim() || L.src;
+      if (typeof opsi.pasangan === 'boolean') L.pasangan = opsi.pasangan;
       st.pilih = 0; isiPanel(); gambar();
     }
   };
