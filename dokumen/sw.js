@@ -4,7 +4,7 @@
  * © 2026 Mahesa Muhammad Elba
  */
 // Satu domain memuat banyak aksara: nama salinan dibedakan per folder agar pembaruan satu aksara tidak menghapus yang lain
-const VERSI = 'v1', AWAL = 'dokumen:' + self.registration.scope + ':', CACHE = AWAL + VERSI;
+const VERSI = '30c78c78', AWAL = 'dokumen:' + self.registration.scope + ':', CACHE = AWAL + VERSI;
 const boleh = u => u.origin === location.origin || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -38,7 +38,7 @@ self.addEventListener('fetch', e => {
   }
   // Berkas lain: pakai salinan bila ada sambil diperbarui di latar
   e.respondWith((async () => {
-    const c = await caches.open(CACHE), lama = await c.match(r, { ignoreSearch: url.origin === location.origin });
+    const c = await caches.open(CACHE), lama = await c.match(r, { ignoreSearch: url.origin === location.origin && !url.searchParams.has('v') });   // berkas ber-?v= harus sama persis versinya
     const baru = fetch(r).then(n => { if (n.ok || n.type === 'opaque') c.put(r, n.clone()); return n; }).catch(() => null);
     if (lama) { e.waitUntil(baru); return lama; }
     return (await baru) || Response.error();

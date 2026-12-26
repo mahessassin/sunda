@@ -1,6 +1,6 @@
 /* Belajar aksara Sunda · gaya bersama untuk semua halaman pelajaran
    Warna dan huruf mengikuti halaman alih aksara (../index.html). */
-@font-face{font-family:'Sunda Pasangan';src:url('../fonts/SundaPasanganVariable.woff2?v=1.102') format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+20,U+A0,U+200C,U+200D,U+25CC,U+1B80-1BBF,U+1CC0-1CC7}
+@font-face{font-family:'Sunda Pasangan';src:url('../fonts/SundaPasanganVariable.woff2?v=fe846cd6') format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+20,U+A0,U+200C,U+200D,U+25CC,U+1B80-1BBF,U+1CC0-1CC7}
 :root{color-scheme:light dark;
  --hero:light-dark(#e3eade,#141e18);--g1:light-dark(#9db699,#56755e);--g4:light-dark(#d2dfcd,#263a2e);
  --aksen:light-dark(#4d7c5f,#a3cdb0);--aksen-ink:light-dark(#ffffff,#10201a);
