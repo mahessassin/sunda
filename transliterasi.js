@@ -34,7 +34,7 @@
   // Memecah teks menjadi suku kata aksara: [{a: aksara, l: bacaan Latin, k: keterangan}]
   // Bagian yang bukan huruf (spasi, tanda baca) mendapat k = ''.
   // pasangan: true = gugus konsonan memakai pasangan, false = pamaéh
-  function analisis(teks, { pasangan = true } = {}) {
+  function analisisInti(teks, { pasangan = true } = {}) {
     const t = siapkan(teks).match(TOKEN) || [];
     const sambung = pasangan ? PASANGAN : PAMAEH;
     const seg = [];
@@ -87,6 +87,23 @@
     return seg.map(s => ({ a: s.a, l: s.l, k: s.k.filter(Boolean).join(' + ') }));
   }
 
+  // Tulis sesuai ucapan (pilihan, bawaannya mati): dua vokal yang bertemu disambung bunyi peluncur seperti
+  // ucapannya: i/é + vokal disisipi y (setiap → setiyap, siapa → siyapa), u/o + vokal disisipi w
+  // (keluarga → keluwarga, doa → dowa). Pilihan diatur dengan aturUcapan(true) atau opsi { ucapan: true }.
+  let ucapanAktif = false;
+  const aturUcapan = v => (ucapanAktif = !!v);
+  function sesuaiUcapan(teks) {
+    return String(teks).normalize('NFC')
+      .replace(/([iīIĪ])(?=[aeouéèêĕāōAEOUÉÈÊĔĀŌ])/gu, '$1y')
+      .replace(/([éèÉÈ])(?=[aouāōAOU])/gu, '$1y')
+      .replace(/([uūUŪ])(?=[aeioéèêĕāīōAEIOÉÈÊĔ])/gu, '$1w')
+      .replace(/([oōOŌ])(?=[aeéèAEÉÈ])/gu, '$1w');
+  }
+  function analisis(teks, opsi = {}) {
+    const ucapan = opsi && typeof opsi.ucapan === 'boolean' ? opsi.ucapan : ucapanAktif;
+    return analisisInti(ucapan ? sesuaiUcapan(teks) : teks, opsi);
+  }
+
   function alihAksara(teks, opsi) {
     return analisis(teks, opsi).map(s => s.a).join('');
   }
@@ -130,6 +147,6 @@
     hakCipta: '© 2026 Mahesa Muhammad Elba'
   });
 
-  root.AksaraSunda = { alihAksara, analisis, balik, NGALAGENA, SWARA, VOKAL, AKHIR, SISIP, TENTANG };
+  root.AksaraSunda = { aturUcapan, sesuaiUcapan, get ucapan() { return ucapanAktif; }, alihAksara, analisis, balik, NGALAGENA, SWARA, VOKAL, AKHIR, SISIP, TENTANG };
   if (typeof module !== 'undefined') module.exports = root.AksaraSunda;
 })(typeof window !== 'undefined' ? window : globalThis);
