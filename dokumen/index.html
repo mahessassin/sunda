@@ -334,7 +334,7 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
       </div>
       <div class="seg seg-mati" role="group" aria-label="Konsonan mati di tengah kata"><button type="button" data-atur="pasangan" data-nilai="1" title="Konsonan mati di tengah kata ditulis dengan pasangan">Pasangan</button><button type="button" data-atur="pasangan" data-nilai="0" title="Konsonan mati di tengah kata ditulis dengan pamaéh">Pamaéh</button></div>
       <label class="ucapan-dok" title="Dua vokal yang bertemu disambung bunyi y atau w: setiap → setiyap, keluarga → keluwarga"><input type="checkbox" id="ucapan"> Sesuai ucapan</label>
-      <p class="catat">Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗. Ketik dalam huruf Latin. Bunyi <b>é</b> pakai tombol ini atau ketik .e atau è. Angka otomatis diapit <b>| |</b>.</p>
+      <p class="catat">Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗. Ketik dalam huruf Latin. Bunyi <b>é</b> pakai tombol ini atau ketik .e atau è. Angka otomatis diapit <b>| |</b>. Klik <b>⌨ ᮃ</b> untuk mengetik langsung dalam aksara seperti keyboard Keyman, lengkap dengan keyboard aksara di layar: tata letak <b>Baku</b> (satu tombol satu huruf) atau <b>Fonetis</b> (ketik <b>ka</b> jadi ᮊ).</p>
     </div>
     <div id="daftar"></div>
     <div class="tambah">
@@ -412,6 +412,7 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
 
 <script src="../transliterasi.js"></script>
 <script src="fitur.js"></script>
+<script src="ketik.js?v=10" defer></script>
 <script src="../belajar/belajar.js"></script>
 <script>
 (() => {
@@ -832,7 +833,7 @@ dialog::backdrop{background:rgba(15,25,19,.45)}
       let awal = false;
       try { awal = localStorage.getItem('aksara-ucapan') === 'ya'; } catch (e) {}
       M.aturUcapan(awal); kotak.checked = awal;
-      if (awal) { gambarKertas(); daftar.querySelectorAll('textarea').forEach(cuplik); }
+      if (awal && dok) { gambarKertas(); daftar.querySelectorAll('textarea').forEach(cuplik); }
       kotak.addEventListener('change', () => {
         M.aturUcapan(kotak.checked);
         try { localStorage.setItem('aksara-ucapan', kotak.checked ? 'ya' : 'tidak'); } catch (e) {}
