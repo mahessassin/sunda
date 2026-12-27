@@ -173,6 +173,22 @@ body.mode-aksara .blok textarea,body.mode-aksara .blok input[type=text]{font-fam
 .papan-sk button.pilih small{color:#fff}
 body.ada-papan .tulis{padding-bottom:var(--tinggi-papan,0px)}
 @media (max-width:480px){.papan-atas .ket{display:none}.papan .t{height:44px}.papan .t b{font-size:18px}}
+.kb-bantu{width:min(680px,calc(100vw - 24px))}
+.kb-bantu .seg-tata{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:2px 0 8px}
+.kb-bantu .seg-tata button{font:500 13px var(--sans);border:0;background:var(--bg);color:var(--ink);padding:6px 14px;cursor:pointer}
+.kb-bantu .seg-tata button[aria-pressed=true]{background:var(--aksen);color:#fff}
+.kb-bantu table{border-collapse:collapse;width:100%;margin:4px 0 12px;font-size:13.5px}
+.kb-bantu th,.kb-bantu td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle}
+.kb-bantu th{font:600 12px var(--sans);color:var(--soft)}
+.kb-bantu td .aks{font-size:1.35em;line-height:1.7}
+.kb-bantu kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--bg);white-space:nowrap}
+.kb-mini{display:flex;flex-direction:column;gap:3px;margin:2px 0 12px;overflow-x:auto}
+.kb-mini div{display:flex;gap:3px}
+.kb-mini span{flex:none;width:40px;height:44px;border:1px solid var(--line);border-radius:7px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.kb-mini span.kosong{opacity:.4}
+.kb-mini b{font:400 17px/1.25 'Sunda Pasangan',sans-serif;white-space:nowrap}
+.kb-mini small{font:500 9px/1 var(--sans);color:var(--soft)}
+@media (max-width:560px){.kb-mini span{width:27px;height:40px}.kb-mini b{font-size:14px}}
 @media print{.papan,.papan-sk{display:none}}`;
   document.head.appendChild(css);
 
@@ -249,7 +265,7 @@ body.ada-papan .tulis{padding-bottom:var(--tinggi-papan,0px)}
     const ket = tata === 'fonetis'
       ? `Fonetis (aturan Keyman Sunda Lengkap${modePasangan() ? ', pasangan' : ', pamaéh'}): ketik <b>ka</b>, <b>ng</b>, <b>eu</b>, <b>E</b> = é.`
       : sentuh() ? 'Sunda Baku: satu tombol satu huruf. Tekan lama untuk huruf lain.' : 'Sunda Baku (Complete Sundanese): satu tombol satu huruf, ketik di keyboard fisik atau klik di sini.';
-    papan.innerHTML = `<div class="papan-atas"><span class="seg-tata" role="group" aria-label="Tata letak"><button type="button" data-tata="baku" aria-pressed="${tata === 'baku'}">Baku</button><button type="button" data-tata="fonetis" aria-pressed="${tata === 'fonetis'}">Fonetis</button></span><span class="ket">${ket}</span><button type="button" data-papan="sembunyi">Sembunyikan</button><button type="button" data-papan="selesai">Selesai</button></div>`
+    papan.innerHTML = `<div class="papan-atas"><span class="seg-tata" role="group" aria-label="Tata letak"><button type="button" data-tata="baku" aria-pressed="${tata === 'baku'}">Baku</button><button type="button" data-tata="fonetis" aria-pressed="${tata === 'fonetis'}">Fonetis</button></span><span class="ket">${ket}</span><button type="button" data-papan="bantu" aria-label="Panduan keyboard" title="Panduan keyboard">?</button><button type="button" data-papan="sembunyi">Sembunyikan</button><button type="button" data-papan="selesai">Selesai</button></div>`
       + (tata === 'fonetis' ? htmlFonetis() : sentuh() ? htmlSentuh() : htmlFisik());
     aturLetak(); perbaruiVokal();
   }
@@ -411,7 +427,7 @@ body.ada-papan .tulis{padding-bottom:var(--tinggi-papan,0px)}
   papan.addEventListener('click', e => {
     const tt = e.target.closest('[data-tata]'); if (tt) { gantiTata(tt.dataset.tata); return; }
     const p = e.target.closest('[data-papan]');
-    if (p) { if (p.dataset.papan === 'selesai') setel(false); else { papanTampil = false; tampilkan(); } return; }
+    if (p) { if (p.dataset.papan === 'bantu') bukaBantuan(); else if (p.dataset.papan === 'selesai') setel(false); else { papanTampil = false; tampilkan(); } return; }
     const b = e.target.closest('.t'); if (!b || b.disabled) return;
     if (lama || !sk.hidden) { lama = false; return; }   // tekan lama sudah menampilkan pilihan
     const x = kotakAktif(); if (!x) return;
@@ -437,6 +453,49 @@ body.ada-papan .tulis{padding-bottom:var(--tinggi-papan,0px)}
     const a1 = [...x.value.slice(0, x.selectionStart)].pop();
     sisipBiasa(x, (C.has(a1) || MED.has(a1)) ? U(0x1BA6) : U(0x1B86));
   }, true);
+  // ---------- Panduan (tombol ? di kepala keyboard) ----------
+  // Contoh dihitung langsung oleh mesin di atas, tabel tombol dibuat dari data tata letak: selalu sama dengan hasil ketikan.
+  const ALT = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌥' : 'Alt';
+  const ketikSemua = (s, pas = modePasangan()) => { let x = '', p = false; for (const k of s) { const h = tekan(x.slice(-4), k, pas, p); if (h) { x = x.slice(0, x.length - h.hapus) + h.sisip; p = h.sep; } else { x += k; p = false; } } return x; };
+  const kbd = s => `<kbd>${esc(s)}</kbd>`;
+  const aks = s => `<span class="aks" lang="su-Sund">${esc(s)}</span>`;
+  const tabel = (kepala, baris) => `<table><thead><tr>${kepala.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${baris.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const contoh = daftarContoh => tabel(['Ketik', 'Hasil', 'Keterangan'], daftarContoh.map(([k, ket]) => [k.split(' ').map(kbd).join(' '), aks(ketikSemua(k.replace(/ /g, ''))), ket]));
+  function bantuBaku() {
+    const baris = ['1234567890', 'qwertyuiop[]', 'asdfghjkl;', 'zxcvbnm\\'];
+    const mini = i => `<div class="kb-mini">${baris.map((b, n) => `<div style="padding-left:${n * 12}px">${[...b].map(ch => { const v = hasilFisik(kodeDari(ch), i === 1, i === 2) || ''; const ada = v && !/^[\x20-\x7e]+$/.test(v); return `<span${ada ? '' : ' class="kosong"'}><b lang="su-Sund">${ada ? esc(tanda(v)) : ''}</b><small>${esc(ch.toUpperCase())}</small></span>`; }).join('')}</div>`).join('')}</div>`;
+    return `<p>Tata letak <b>Complete Standard Sundanese</b>: satu tombol menghasilkan satu huruf atau rarangkén, tanpa aturan otomatis, jadi cocok bila sudah hafal letaknya.</p>
+<h3>Menulis suku kata</h3><p>Ketik huruf lalu rarangkénnya: ${aks('ᮊ')} + ${aks('◌ᮤ')} = ${aks('ᮊᮤ')}. Huruf tanpa rarangkén dibaca <i>-a</i>. Pamaéh ${aks('◌᮪')} ada di tombol ${kbd(';')}.</p>
+<h3>Pasangan</h3><p>Ketik ${aks('◌᮫')} (tombol ${kbd('\\')}) lalu hurufnya: ${aks('ᮞ')} ${aks('◌᮫')} ${aks('ᮒ')} = ${aks('ᮞ᮫ᮒ')}.</p>
+<h3>Di HP dan tablet</h3><p>Tekan lama tombol bertitik untuk huruf lain, misalnya ${aks('ᮊ')} → ${aks('ᮮ ᮾ')} dan ${aks('᮱')} → ${aks('᳀')} (bindu). Di HP, ⇧ membuka huruf yang jarang dipakai dan kembali sendiri setelah satu huruf.</p>
+<h3>Tombol di keyboard fisik</h3><p><b>Biasa</b></p>${mini(0)}<p><b>Dengan Shift</b></p>${mini(1)}<p><b>Dengan ${ALT === '⌥' ? '⌥ Option' : 'AltGr'}</b></p>${mini(2)}
+<h3>Sumber</h3><p>Complete Standard Sundanese © 2026 Mahesa Muhammad Elba, berdasarkan keyboard Sunda Baku karya Ilham Nurwansah (lisensi MIT).</p>`;
+  }
+  function bantuFonetis() {
+    const pas = modePasangan();
+    return `<p>Ketik bunyinya dengan huruf Latin, aksaranya langsung jadi. Konsonan yang belum diberi vokal tampil dengan pamaéh dulu, lalu pamaéhnya hilang saat vokal diketik. Konsonan beruntun memakai <b>${pas ? 'pasangan' : 'pamaéh'}</b>, sesuai pilihan <b>Pasangan/Pamaéh</b> di bilah alat.</p>
+<h3>Vokal</h3>${contoh([['k a', 'konsonan + a'], ['k i', 'panghulu'], ['k u', 'panyuku'], ['k e', '<b>e</b> = pepet (panéléng)'], ['k E', '<b>E</b> atau <b>é</b> = panéléng'], ['k e u', 'paneuleung'], ['k o', 'panolong'], ['a', 'vokal di awal kata = aksara swara'], ['E', 'é di awal kata']])}
+<h3>Konsonan</h3>${contoh([['n g', 'nga'], ['n y', 'nya'], ['k h', 'kha'], ['s y', 'sya'], ['s a s t r a', pas ? 'pasangan dan panyakra' : 'pamaéh dan panyakra'], ['t a m b a', pas ? 'pasangan' : 'pamaéh']])}
+<h3>Rarangkén</h3>${contoh([['b a n g', 'ng di akhir suku = panyecek'], ['k a r', 'r di akhir suku = panglayar'], ['k a h', 'h di akhir suku = pangwisad'], ['k y a', 'pamingkal'], ['k r a', 'panyakra'], ['k l a', 'panyiku']])}
+<h3>Huruf khusus</h3>${contoh([['R', 'reu'], ['L', 'leu'], ['B', 'bha'], ['K', 'k akhir'], ['M', 'm akhir'], ['A', 'avagraha'], ['N', 'panyecek'], ['H', 'pangwisad']])}
+<h3>Tanda lain</h3>${tabel(['Ketik', 'Hasil', 'Keterangan'], [[kbd('\\'), aks('◌᮪'), 'pamaéh'], [kbd('|'), aks('◌᮫'), 'pasangan'], [kbd('`'), '', 'pemisah: memutus aturan otomatis dengan huruf sebelumnya'], [kbd('1') + ' … ' + kbd('0'), aks(ketikSemua('1234567890')), 'angka'], [kbd('`') + ' ' + kbd('1') + ' … ' + kbd('8'), aks('᳀ ᳁ ᳂ ᳃ ᳄ ᳅ ᳆ ᳇'), 'bindu'], [kbd('`') + ' ' + kbd('m') + ', ' + kbd('`') + ' ' + kbd('w'), aks('◌ᮬ ◌ᮭ'), 'ma dan wa tumpuk']])}
+<h3>Sumber</h3><p>Aturan keyboard <b>Aksara Sunda Lengkap</b> © 2026 Mahesa Muhammad Elba (mode pamaéh dan mode pasangan).</p>`;
+  }
+  const dlg = document.createElement('dialog');
+  dlg.className = 'kb-bantu'; dlg.setAttribute('aria-labelledby', 'kb-bantu-judul');
+  document.body.appendChild(dlg);
+  function bukaBantuan(jenis = tata) {
+    dlg.innerHTML = `<div class="dlg-kepala"><h2 id="kb-bantu-judul">Keyboard aksara Sunda</h2><button type="button" class="tbl" data-kb-tutup aria-label="Tutup">✕</button></div>
+<div class="dlg-isi"><div class="seg-tata" role="group" aria-label="Tata letak"><button type="button" data-kb-bantu="baku" aria-pressed="${jenis === 'baku'}">Baku</button><button type="button" data-kb-bantu="fonetis" aria-pressed="${jenis === 'fonetis'}">Fonetis</button></div>${jenis === 'baku' ? bantuBaku() : bantuFonetis()}</div>`;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('[data-kb-tutup]')) { dlg.close(); return; }
+    const b = e.target.closest('[data-kb-bantu]'); if (b) bukaBantuan(b.dataset.kbBantu);
+  });
+  dlg.addEventListener('close', () => kotakAktif()?.focus({ preventScroll: true }));
+
   tombol.addEventListener('mousedown', e => e.preventDefault());
   tombol.addEventListener('click', () => {
     if (aktif && !papanTampil) { papanTampil = true; tampilkan(); return; }
