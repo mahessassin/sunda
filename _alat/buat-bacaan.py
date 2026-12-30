@@ -144,6 +144,7 @@ HALAMAN = Template(r'''<!DOCTYPE html>
 <script type="application/ld+json">
 ${jsonld}
 </script>
+<script src="/alat/tema.js"></script>
 </head>
 <body>
 
@@ -271,6 +272,7 @@ INDEKS = Template(r'''<!DOCTYPE html>
 <script type="application/ld+json">
 ${jsonld}
 </script>
+<script src="/alat/tema.js"></script>
 </head>
 <body>
 
